@@ -28,7 +28,7 @@ When you select **Create Agent**, the configuration panel exposes two top-level 
 
 ### Catalog source and refresh
 
-Templates are **not** bundled inside the tenant app. The catalog is fetched live from `GT-Edge-AI-Internal/GT-AI-OS-Instructions/agent-templates/*.csv` through the tenant API (Control Panel proxies GitHub on behalf of the tenant). Opening **Agent Templates** triggers a fresh catalog fetch; use **Refresh templates** to retry after network or GitHub errors.
+Templates are **not** bundled inside the tenant app. The catalog is fetched live from `GT-Edge-AI/GT-AI-OS/agent-templates/*.csv` through the tenant API (Control Panel proxies GitHub on behalf of the tenant). Opening **Agent Templates** triggers a fresh catalog fetch; use **Refresh templates** to retry after network or GitHub errors.
 
 ![Agent Templates catalog cards](gen3/images/agents-templates-catalog.png)
 

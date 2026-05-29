@@ -121,7 +121,7 @@ This agent is designed to help you analyze, discuss, and ask questions about ima
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Vision Chat Agent Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/vision-chat-agent.csv)**
+**[Download Vision Chat Agent Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/vision-chat-agent.csv)**
 
 ### How to Use
 

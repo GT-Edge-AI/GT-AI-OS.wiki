@@ -316,7 +316,7 @@ Contact GT Edge AI support with:
 ### GitHub Issues
 
 For bug reports and feature requests:
-https://github.com/GT-Edge-AI-Internal/GT-2.0/issues
+https://github.com/GT-Edge-AI/GT-AI-OS/issues
 
 Include:
 - GT AI OS version
