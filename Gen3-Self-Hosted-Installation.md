@@ -21,7 +21,6 @@ Every scenario needs:
 
 - **Ubuntu 24.04** (x86_64) or **DGX OS 7** (ARM64): 8+ CPU cores, 16 GB RAM, 100 GB disk recommended
 - Outbound HTTPS to [GitHub Releases](https://github.com/GT-Edge-AI/GT-AI-OS/releases) and **`ghcr.io/gt-edge-ai`**
-- StorageClass suitable for CloudNativePG (for example Longhorn with immediate volume binding)
 
 Public releases on **`GT-Edge-AI/GT-AI-OS`** do **not** require a GitHub PAT when release assets and GHCR are publicly reachable.
 
