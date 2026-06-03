@@ -2,8 +2,6 @@
 
 Upgrade the **application version** in an existing namespace on the install host. This path uses **`gt-ai-os-admin`** only. It does **not** reinstall RKE2.
 
-Public releases on **`GT-Edge-AI/GT-AI-OS`** and **`ghcr.io/gt-edge-ai`** do **not** require a GitHub PAT.
-
 ---
 
 ## Before you start
@@ -19,7 +17,7 @@ sudo env GT_AI_OS_ADMIN_CONFIG_DIR=/var/lib/gt-ai-os/admin \
   gt-ai-os-admin release list --limit 20
 ```
 
-Shared operator state lives under **`/var/lib/gt-ai-os/admin`** (auth, `state.json`, generated manifests). Any sudo user on the host can reuse stored credentials after the first successful auth.
+Shared operator state lives under **`/var/lib/gt-ai-os/admin`** (`state.json`, generated manifests, and stored Cloudflare profiles when you use a Cloudflare install). Any sudo user on the host can reuse that state.
 
 ---
 

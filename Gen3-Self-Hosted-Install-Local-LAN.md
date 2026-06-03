@@ -49,7 +49,6 @@ When the install wizard prompts you, choose or enter the following:
 | **Detected host** — use this? | **Y** |
 | **Detected architecture** — use this package? | **Y** |
 | **Kubernetes namespace** | Your namespace (for example `gt-ai-os-prod`) or **Enter** for the default |
-| **GitHub authentication** (if shown) | Skip on public releases when the wizard continues without a token |
 | **Choose a release** | Your release tag (for example **v3.0.3**) |
 | **Deployment edge / access mode** | **1** |
 | **Expose host over HTTPS to LAN?** | **y** |
