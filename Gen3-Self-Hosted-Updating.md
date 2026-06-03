@@ -2,7 +2,7 @@
 
 Upgrade the **application version** in an existing namespace on the install host. This path uses **`gt-ai-os-admin`** only. It does **not** reinstall RKE2.
 
-For installs from **v3.0.2+** public releases (`GT-Edge-AI/GT-AI-OS`, `ghcr.io/gt-edge-ai`), you usually do **not** need a GitHub PAT when release assets and registry images are publicly reachable.
+Public releases on **`GT-Edge-AI/GT-AI-OS`** and **`ghcr.io/gt-edge-ai`** do **not** require a GitHub PAT.
 
 ---
 
@@ -123,16 +123,10 @@ sudo env GT_AI_OS_ADMIN_CONFIG_DIR=/var/lib/gt-ai-os/admin \
 
 | Symptom | Fix |
 |---------|-----|
-| **401/403** downloading release assets | `gt-ai-os-admin auth register` or `auth github --non-interactive` with a PAT that has **Contents: Read** on `GT-Edge-AI/GT-AI-OS` |
+| **401/403** downloading release assets | Confirm outbound HTTPS to `github.com` and `ghcr.io`; check proxy or firewall rules blocking anonymous release access |
 | **`no state stored for namespace`** | Wrong namespace, or missing merged state under `/var/lib/gt-ai-os/admin` — confirm install completed and `state.json` lists your namespace |
 | **ImagePullBackOff** after upgrade | Confirm `ghcr.io/gt-edge-ai` images for the target tag are reachable |
 | In-app update dashboard | After upgrade, use Control Panel **Instructions** → **Gen 3 Admin — Updates** (product UI, not host CLI) |
-
----
-
-## Migration from Internal releases (≤ v3.0.1)
-
-Upgrading to **v3.0.2+** rewires release repo and GHCR owner to the public product path. After the first successful **`gt-ai-os-admin update`** to a current tag, re-run **`validate`** and **`report`**.
 
 ---
 
