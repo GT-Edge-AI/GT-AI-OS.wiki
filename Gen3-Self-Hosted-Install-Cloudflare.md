@@ -115,6 +115,8 @@ When the install wizard prompts you, choose or enter the following:
 | **Cloudflare API token** (after you confirm install) | Token from [section 1.1](#11-create-the-api-token) |
 | **Cloudflare account ID** | ID from [section 1.2](#12-find-the-account-id) |
 
+After your last answer above, the install runs automatically. Expect **about 15 minutes** before the wizard finishes. Do not interrupt the terminal.
+
 Save the **bootstrap Control Panel email** and **password** printed when the install finishes.
 
 ---

@@ -60,6 +60,8 @@ When the install wizard prompts you, choose or enter the following:
 | **Wipe vs Abort** (if RKE2 artifacts exist but the API is down) | **1** Wipe |
 | **Ready to install?** | **y** |
 
+After your last answer above, the install runs automatically. Expect **about 15 minutes** before the wizard finishes. Do not interrupt the terminal.
+
 Save the **bootstrap Control Panel email** and **password** printed when the install finishes.
 
 ---
