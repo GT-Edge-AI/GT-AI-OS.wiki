@@ -11,7 +11,6 @@ After install, continue to [Self-Hosted Control Panel setup](Gen3-Self-Hosted-Co
 | Scenario | Runbook | When to use |
 |----------|---------|-------------|
 | **Local LAN** | [Install — Local LAN](Gen3-Self-Hosted-Install-Local-LAN) | Operators reach Control Panel and the tenant app on the node LAN IP (`https://<ip>:3001` and `:3002`). |
-| **Local NAT and DNS** | [Install — Local NAT and DNS](Gen3-Self-Hosted-Install-NAT-DNS) | Internet users use public DNS names on port 443; LAN users can still use `:3001` / `:3002`. |
 | **Cloudflare** | [Install — Cloudflare](Gen3-Self-Hosted-Install-Cloudflare) | Internet users reach both apps through Cloudflare Tunnel on public hostnames. |
 
 ---
@@ -26,7 +25,7 @@ Every scenario needs:
 
 Public releases on **`GT-Edge-AI/GT-AI-OS`** do **not** require a GitHub PAT when release assets and GHCR are publicly reachable.
 
-Each scenario runbook lists any extra prerequisites (LAN IP, DNS/NAT, or Cloudflare).
+Each scenario runbook lists any extra prerequisites (LAN IP or Cloudflare).
 
 ---
 
