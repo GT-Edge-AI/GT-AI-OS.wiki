@@ -40,7 +40,6 @@ At the operator menu choose **1) Install**, then **1) Interactive** (recommended
 |--------|-------------------|
 | What do you want to do? | **1** Install |
 | Install — choose style | **1** Interactive |
-| GitHub personal access token | **Skip** if anonymous download from `GT-Edge-AI/GT-AI-OS` works; otherwise paste a fine-grained PAT with **Contents: Read** on that repo |
 
 ---
 
@@ -54,7 +53,6 @@ At the operator menu choose **1) Install**, then **1) Interactive** (recommended
 | Select host type (if not detected) | [1] | **1** Ubuntu or **2** DGX OS 7 |
 | Detected architecture — use this package? | Y | **Y** (`linux-amd64` or `linux-arm64`) |
 | Kubernetes namespace | `gt-ai-os-prod` | **Enter** to keep default |
-| GitHub authentication (if prompted) | [1] PAT / [2] `gh` login | Usually **skipped** on public releases; if shown, **1** or **2** |
 | Choose a release | [1] = latest | **1** or Enter |
 
 ### Per-app access (typical LAN lab)
