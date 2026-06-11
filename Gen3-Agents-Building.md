@@ -4,7 +4,7 @@
 
 1. Open **Agents** → sidebar **Configuration** (or **Agent Configuration** view).
 2. Select **Create Agent** and choose **Agent Configs** for a blank form or **Agent Templates** to preload from the catalog.
-3. Set instructions, model, datasets, modality tabs, and **Web Search Settings** as needed.
+3. Set instructions, model, datasets, category (or **+ Create new category…** inline), modality tabs, and **Web Search Settings** as needed.
 4. Save the agent and test immediately in **GT Chat**.
 
 ## Why this matters
@@ -42,7 +42,7 @@ The tenant API reads the header row and first data row of each template CSV. Map
 | --- | --- |
 | `name` | Agent name |
 | `description` | Description |
-| `category` | Category |
+| `category` | Category (or create inline in the agent editor via **+ Create new category…**) |
 | `tags` | Tags (comma- or pipe-delimited) |
 | `model` / `model_id` | Chat model (resolved against tenant chat models by id, model id, or display name) |
 | `prompt_template` / `system_prompt` / `systemprompt` | System prompt |
@@ -92,7 +92,7 @@ Templates preload text and defaults only—they do not create datasets or publis
 
 ## Agent capabilities and tools
 
-Inside **Agent Configs**, **Agent Settings** uses modality tabs:
+Inside **Agent Configs**, **Agent Settings** uses modality tabs. Model pickers label deployment defaults as **Default Vision Model**, **Default STT Model**, **Default TTS Model**, **Default Image Generation Model**, and **Default Web Search Model** so you can distinguish platform baselines from explicit per-agent overrides.
 
 - **Chat Model Settings** — chat model, temperature, system prompt
 - **STT / TTS Settings** — speech input and output models
@@ -121,7 +121,7 @@ Gen 3 exposes a fixed set of **managed** tools the chat model may call during **
 The managed `web_search` tool runs only when:
 
 1. **Deployment model** — Control Panel **Models → Default Models** selects a web search model (and may enable web search for new agents by default; see [Models](gen3-admin/models)).
-2. **Agent access** — **Web Search → Web search access** is **Enabled** for that agent. New agents start **Enabled** or **Disabled** according to the Control Panel **Enable web search tool for agents by default** setting.
+2. **Agent access** — **Web Search → Web search access** is **Enabled** for that agent (the UI exposes only **Enabled** and **Disabled**—no inherit mode). New agents start **Enabled** or **Disabled** according to the Control Panel **Enable web search tool for agents by default** setting.
 
 If deployment web search is off or the agent access is **Disabled**, chat will not invoke `web_search` for that agent even when the user asks for current events.
 
@@ -184,4 +184,4 @@ After every meaningful change:
 - [Sharing Agents](gen3/agents/sharing)
 - [Using Datasets in Chat](gen3/chat/using-datasets)
 - [Control Panel Models](gen3-admin/models)
-- [GT Helper](gen3/agents/helper-agent)
+- [GT Helper](gen3/gt-helper/overview)

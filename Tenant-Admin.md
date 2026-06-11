@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/tenant-admin](gen3/tenant-admin).
+
 # Tenant Admin
 
 Welcome to the Tenant Admin section. These guides are for Tenant Admins who manage users, monitor usage, and configure organization-wide settings.

@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3-admin/users](gen3-admin/users).
+
 # User Management
 
 Create and manage user accounts from the Users page. Control access, enforce security policies, and manage your organization's users.

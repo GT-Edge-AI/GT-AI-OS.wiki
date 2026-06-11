@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3-admin/financial-controls](gen3-admin/financial-controls).
+
 # Financial Controls
 
 Configure model pricing, budget limits, and storage costs from the Financial Controls page. Track AI usage costs and generate invoices.

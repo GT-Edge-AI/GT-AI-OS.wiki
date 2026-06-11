@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/chat/using-datasets](gen3/chat/using-datasets).
+
 # Using Datasets in Conversations
 
 You can give agents access to your documents during a conversation using the dataset selector. This allows agents to search your content and provide informed responses.

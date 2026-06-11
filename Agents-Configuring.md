@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/agents/building](gen3/agents/building).
+
 # Agent Configuration
 
 This guide covers configuration options for agents in GT AI OS.

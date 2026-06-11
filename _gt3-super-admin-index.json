@@ -13,6 +13,12 @@
       "icon": "layout-dashboard"
     },
     {
+      "slug": "gen3-admin/quickstart",
+      "title": "QuickStart Setup Guide",
+      "role": "all",
+      "icon": "list-checks"
+    },
+    {
       "slug": "gen3-admin/users",
       "title": "Users",
       "role": "all",
@@ -90,6 +96,18 @@
       "icon": "clipboard-list"
     },
     {
+      "slug": "gen3-admin/helper-settings",
+      "title": "GT Helper Settings",
+      "role": "all",
+      "icon": "settings-2"
+    },
+    {
+      "slug": "gen3-admin/contextual-memory",
+      "title": "Contextual Memory",
+      "role": "all",
+      "icon": "brain"
+    },
+    {
       "slug": "gen3-admin/helper-usage",
       "title": "CTP Helper Usage",
       "role": "all",
@@ -112,6 +130,12 @@
       "title": "GT Helper",
       "role": "all",
       "icon": "help-circle"
+    },
+    {
+      "slug": "gen3-admin/advanced-management",
+      "title": "Advanced Management",
+      "role": "all",
+      "icon": "terminal"
     },
     {
       "slug": "gen3-admin/settings",

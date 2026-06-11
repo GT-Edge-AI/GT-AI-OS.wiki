@@ -27,7 +27,9 @@ The current tenant `Users` page supports:
 - resetting MFA enrollment
 - sending password-reset links
 - resending welcome email
-- bulk updates for selected users
+- **Bulk Upload** via CSV template import
+- bulk status and MFA updates for selected users, including **Select all matching** across filtered results
+- **Bulk Chat Upload Access** to allow or block conversation-scoped uploads for read-only accounts in one action
 
 ## Roles you can manage
 
@@ -76,6 +78,23 @@ Use the row action when a user needs a fresh reset email. If reset email deliver
 ### Resend a welcome email
 
 Use the row action when a new user did not receive onboarding email or when you intentionally want to restart that onboarding communication.
+
+### Bulk upload users
+
+1. Select **Bulk Upload**.
+2. Download the `tenant_user_import_template.csv` template.
+3. Fill one row per tenant user (email, name, role, status, and optional flags per template headers).
+4. Upload the file and review the import summary.
+
+Tenant managers should expect the template role column to accept `tenant_user` only; tenant owners can import elevated roles.
+
+### Bulk Chat Upload Access
+
+Read-only accounts are blocked from catalog mutations by default. Owners can still allow **chat dataset uploads** for specific read-only users who need to attach conversation-scoped files in [GT Chat](gen3/chat). Use **Bulk Chat Upload Access** after filtering the directory to allow or block uploads for many accounts at once, or toggle per user from the edit shelf.
+
+### Select all matching
+
+Row checkboxes select users on the current page. After you filter or search, choose **Select all matching (N)** to include every account in the filtered set before bulk disable, MFA reset, or chat-upload changes.
 
 ### Promote or demote a role
 

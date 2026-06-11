@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/groups/managing-membership](gen3/groups/managing-membership).
+
 # Team Resources
 
 This guide explains how to access and work with shared team resources.

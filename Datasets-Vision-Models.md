@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/datasets/uploading](gen3/datasets/uploading).
+
 # Vision Models
 
 Vision models add AI-powered image understanding to your datasets. When a vision model is selected on a dataset, uploaded images are automatically analyzed to generate searchable descriptions — making your image content accessible through conversations with agents.

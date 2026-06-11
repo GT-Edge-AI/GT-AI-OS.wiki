@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/groups/managing-membership](gen3/groups/managing-membership).
+
 # Team Management
 
 Any user can create and manage teams in GT AI OS. This guide covers how to create teams, manage membership, and configure team settings.

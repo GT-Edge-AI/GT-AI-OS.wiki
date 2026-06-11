@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/agents/building](gen3/agents/building).
+
 # Agent Templates
 
 Agent templates are pre-configured agents that you can import and customize for common use cases. Download a template CSV file and import it to quickly create a ready-to-use agent.

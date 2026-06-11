@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/agents](gen3/agents).
+
 # Agents
 
 Agents are customized AIs configured for specific tasks. This guide helps you find, use, and create agents in GT AI OS.
