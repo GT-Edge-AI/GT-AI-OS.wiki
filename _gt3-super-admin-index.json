@@ -68,6 +68,11 @@
           "slug": "gen3-admin/financial-controls/storage-pricing",
           "title": "Storage Pricing",
           "role": "all"
+        },
+        {
+          "slug": "gen3-admin/financial-controls/tenant-billing-analytics",
+          "title": "Tenant Billing Analytics",
+          "role": "all"
         }
       ]
     },

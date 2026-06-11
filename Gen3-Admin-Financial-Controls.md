@@ -58,7 +58,7 @@ Deep-dive runbooks:
 
 Use storage-pricing controls when the deployment tracks retained content cost as part of billing posture.
 
-See [Storage pricing](gen3-admin/financial-controls/storage-pricing) for dataset/document GiB-month meters and tenant **Billing** verification.
+See [Storage pricing](gen3-admin/financial-controls/storage-pricing) for dataset/document GiB-month meters and [Tenant billing analytics](gen3-admin/financial-controls/tenant-billing-analytics) for owner-facing **Billing** verification.
 
 ### Allocations
 
@@ -81,14 +81,14 @@ Use allocations to divide or label spending posture in a more structured way tha
 
 - Change pricing soon after provider or model changes so analytics stay trustworthy.
 - Treat enforcement posture as an operational policy decision, not just a UI toggle.
-- Review tenant-facing billing analytics after major policy updates to confirm the outcome is understandable to tenant users.
+- Review [Tenant billing analytics](gen3-admin/financial-controls/tenant-billing-analytics) after major policy updates to confirm the outcome is understandable to tenant owners.
 
 ## Related pages
 
 - [Model Pricing](gen3-admin/financial-controls/model-pricing)
 - [Provider rate cards](gen3-admin/financial-controls/provider-rate-cards)
 - [Storage pricing](gen3-admin/financial-controls/storage-pricing)
+- [Tenant billing analytics](gen3-admin/financial-controls/tenant-billing-analytics)
 - [Models](gen3-admin/models)
-- [Observability](gen3/observability)
 - [GT Helper](gen3-admin/instructions-helper)
 - [License](gen3-admin/licenses)
