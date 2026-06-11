@@ -73,8 +73,8 @@ Placeholder PNGs may ship in the repo until operators replace them with RKE2 cap
 | `gen3/images/instructions-help-shelf.png` | Tenant **?** help shelf ([GT Helper](gen3/gt-helper/overview), [Getting Started](gen3/getting-started), [Workflows](gen3/workflows)) |
 | `gen3/images/chat-window-preferences.png` | [Chat Window Preferences](gen3/chat/preferences), [Accessibility](gen3/accessibility) |
 | `gen3/images/chat-voice-mode.png` | [Accessibility](gen3/accessibility), [GT Chat](gen3/chat) — voice mode popup |
-| `gen3/images/accessibility-theme-light.png` | [Accessibility](gen3/accessibility) — light mode account menu (pair with dark) |
-| `gen3/images/accessibility-theme-dark.png` | [Accessibility](gen3/accessibility) — dark mode account menu (only dark-mode wiki capture) |
+| `gen3/images/accessibility-theme-light.png` | [Accessibility](gen3/accessibility) — Agents page shell in **light** mode (sidebar + main; pair with dark) |
+| `gen3/images/accessibility-theme-dark.png` | [Accessibility](gen3/accessibility) — Agents page shell in **dark** mode (capture after `accessibility-light`) |
 | `gen3/images/dataset-doc-summary-panel.png` | [Managing Dataset Content](gen3/datasets/managing) — floating summary panel |
 | `gen3/images/instructions-rbac-badge.png` | Role-gated wiki links in the Instructions drawer |
 | `gen3-admin/images/cp-models.png` | Control Panel [Models](gen3-admin/models) |
