@@ -46,6 +46,7 @@ Existing reference content, tables, and deep dives live here.
 - Tenant articles: place assets under `gen3/images/` (e.g. `gen3/images/chat-paperclip.png`).
 - Control Panel articles: place assets under `gen3-admin/images/` (e.g. `gen3-admin/images/cp-models.png`).
 - Markdown syntax: `![descriptive alt text](gen3/images/filename.png)` for tenant pages, or `![descriptive alt text](gen3-admin/images/filename.png)` for Control Panel pages. From an article in the same namespace you may also use `./images/filename.png` (resolved to `gen3/images/…` or `gen3-admin/images/…` via `WikiAssetURL`). Alt text is required for accessibility.
+- **Do not wrap images in raw HTML** (`<table>`, `<td>`, etc.) — the in-app Instructions renderer only emits `<img>` for **standalone** markdown image lines. For side-by-side pairs (e.g. light/dark theme), place two consecutive lines on adjacent rows with optional captions in the title: `![alt](gen3/images/light.png "Light mode")` then `![alt](gen3/images/dark.png "Dark mode")`.
 - Paths are wiki-relative; the tenant and Control Panel apps resolve them against the article namespace via `WikiAssetURL`.
 
 ### Captured screenshot filenames (RKE2 local)

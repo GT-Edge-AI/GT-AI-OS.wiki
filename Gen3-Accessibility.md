@@ -8,24 +8,8 @@
 4. For speech in chat, confirm operators enabled **Platform Multimodal Settings** (STT/TTS) and your agent has **Speech Settings** configured—then use the microphone control or **Read aloud** on assistant messages.
 5. If voice features are missing or fail, work through the troubleshooting section below before opening a support ticket.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-![Tenant app in light mode](gen3/images/accessibility-theme-light.png)
-
-**Light mode**
-
-</td>
-<td width="50%" valign="top">
-
-![Tenant app in dark mode](gen3/images/accessibility-theme-dark.png)
-
-**Dark mode**
-
-</td>
-</tr>
-</table>
+![Tenant app in light mode](gen3/images/accessibility-theme-light.png "Light mode")
+![Tenant app in dark mode](gen3/images/accessibility-theme-dark.png "Dark mode")
 
 ## Why this matters
 
