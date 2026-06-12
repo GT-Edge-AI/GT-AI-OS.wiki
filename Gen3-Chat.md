@@ -27,10 +27,11 @@ GT Chat is the live execution surface—agent, conversation, datasets, uploads, 
 - attaches existing datasets to the current conversation
 - uploads files into a chat-created or user-selected dataset
 - shows response actions such as copy, download, **Create Image** (when image generation is enabled), **Read aloud**, and report
-- supports **Speech to Text** and **Hands-Free Mode** voice input when STT models are enabled
+- supports **Speech to Text** when STT models are enabled; **Hands-Free Mode** additionally requires platform TTS and a resolvable agent TTS model
 - allows **read-only** accounts to upload conversation-scoped files when a tenant owner enables **Chat Upload Access** on the user record
 - keeps assistant **message actions sticky** at the top of the transcript viewport while you scroll long answers
 - renders **generated images below assistant text** in the message body (artifacts follow the markdown answer)
+- shows a **Copy** button on fenced code blocks in assistant replies (top-right of each code block)
 
 Conversation history still exists outside chat, but the dedicated history route is [Conversations](gen3/conversations), not a separate documents or workflow page.
 
@@ -66,6 +67,7 @@ The chat sidebar keeps recent conversations close to the live workspace. Use it 
 Completed assistant messages expose a sticky action row (configurable in [Chat Preferences](gen3/chat/preferences)):
 
 - **Copy** — place the rendered answer on your clipboard
+- **Copy** (code blocks) — copy fenced code from assistant replies without selecting text manually
 - **Read aloud** — TTS playback when deployment STT/TTS gates allow
 - **Download** — export the single response or full conversation (see [Reviewing and Exporting Conversations](gen3/chat/reviewing-conversations))
 - **Create Image** — generate an image artifact from the assistant answer when image generation is enabled
@@ -73,7 +75,7 @@ Completed assistant messages expose a sticky action row (configurable in [Chat P
 
 ### Voice mode
 
-When STT is enabled, the composer microphone supports **Speech to Text** (single utterance) and **Hands-Free Mode** (continuous listen → transcribe → send). Status text in the voice popup shows listening, transcribing, and active hands-free states. Voice features require Platform Multimodal Settings and agent speech configuration—see [Accessibility](gen3/accessibility).
+When STT is enabled, the composer microphone supports **Speech to Text** (single utterance). **Hands-Free Mode** (continuous listen → transcribe → send → optional read-aloud loop) appears only when platform **TTS** is also enabled and the agent has a resolvable TTS model—otherwise the popup title is **Speech to Text** only and a second microphone click closes the bubble instead of entering hands-free. Status text in the voice popup shows listening, transcribing, and active hands-free states when applicable. Voice features require Platform Multimodal Settings and agent speech configuration—see [Accessibility](gen3/accessibility).
 
 ### Read-only chat uploads
 

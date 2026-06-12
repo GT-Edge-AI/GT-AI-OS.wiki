@@ -22,15 +22,25 @@ Operator settings affect every tenant’s hosting environment; tenant settings o
 
 Use this section to manage the deployment display name, branding assets, and **tenant appearance** surfaced across the tenant app (not Control Panel chrome or Compliance Mode frames):
 
-- **Primary accent** — buttons, sidebar highlights, chips, and interactive emphasis
+- **Primary accent (light mode)** — buttons, sidebar highlights, chips, and interactive emphasis in light mode
+- **Dark accent (dark mode)** — separate accent palette for dark mode (optional; use **Match dark accent to light** to mirror light colors, or customize independently)
 - **Icon backdrop** — outer fill behind the sidebar logo and collapsed menu icon so square assets blend into menu chrome
 - **Default color scheme** — organization default **light** or **dark** mode for new tenant sessions (users can override per account in [Accessibility](gen3/accessibility))
 
-Accent variant rows support grouped core/readable colors, soft tints, per-row reset, and compact layout for large palettes.
+Accent variant rows support grouped core/readable colors, soft tints, per-row reset, and compact layout for large palettes. Preview cards let you check light and dark accent combinations before **Save tenant appearance**.
 
 ### Operator security
 
 This section controls the Control Panel operator MFA posture. It is distinct from tenant-user MFA management on [Users](gen3-admin/users).
+
+Optional deployment environment variables (install/Helm) can tighten auth without UI changes:
+
+| Variable | Purpose |
+| --- | --- |
+| `GT3_AUTH_MAX_FAILED_LOGINS` | Failed login attempts before lockout (default `5`) |
+| `GT3_AUTH_LOCKOUT_WINDOW_MINUTES` | Lockout window in minutes (default `5`) |
+| `GT3_STRICT_PASSWORD_POLICY` | When `true`, enforce CMMC-oriented password complexity on Control Panel and tenant password reset |
+| `GT3_PASSWORD_MIN_LENGTH` | Minimum password length when strict policy is enabled |
 
 ### Session timeout policy
 

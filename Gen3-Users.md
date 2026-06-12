@@ -28,8 +28,8 @@ The current tenant `Users` page supports:
 - sending password-reset links
 - resending welcome email
 - **Bulk Upload** via CSV template import
-- bulk status and MFA updates for selected users, including **Select all matching** across filtered results
-- **Bulk Chat Upload Access** to allow or block conversation-scoped uploads for read-only accounts in one action
+- directory toolbar beside **Select all matching**: **Bulk Enable/Disable** and **Bulk Chat Upload Access** (tenant owners only for chat-upload bulk)
+- bulk MFA reset for selected users, including **Select all matching** across filtered results
 
 ## Roles you can manage
 
@@ -90,11 +90,11 @@ Tenant managers should expect the template role column to accept `tenant_user` o
 
 ### Bulk Chat Upload Access
 
-Read-only accounts are blocked from catalog mutations by default. Owners can still allow **chat dataset uploads** for specific read-only users who need to attach conversation-scoped files in [GT Chat](gen3/chat). Use **Bulk Chat Upload Access** after filtering the directory to allow or block uploads for many accounts at once, or toggle per user from the edit shelf.
+Read-only accounts are blocked from catalog mutations by default. Owners can still allow **chat dataset uploads** for specific read-only users who need to attach conversation-scoped files in [GT Chat](gen3/chat). Use **Bulk Chat Upload Access** in the directory toolbar (beside **Select all matching**) after filtering, or toggle per user from the edit shelf.
 
 ### Select all matching
 
-Row checkboxes select users on the current page. After you filter or search, choose **Select all matching (N)** to include every account in the filtered set before bulk disable, MFA reset, or chat-upload changes.
+Row checkboxes select users on the current page. After you filter or search, choose **Select all matching (N)** in the directory toolbar to include every account in the filtered set. **Bulk Enable/Disable**, **Bulk Chat Upload Access**, and MFA bulk actions apply to the selected set.
 
 ### Promote or demote a role
 

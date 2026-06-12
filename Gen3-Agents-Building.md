@@ -4,7 +4,7 @@
 
 1. Open **Agents** → sidebar **Configuration** (or **Agent Configuration** view).
 2. Select **Create Agent** and choose **Agent Configs** for a blank form or **Agent Templates** to preload from the catalog.
-3. Set instructions, model, datasets, category (or **+ Create new category…** inline), modality tabs, and **Web Search Settings** as needed.
+3. Set instructions, model, datasets, category (create, edit, or delete inline when allowed), modality tabs, and **Web Search Settings** as needed.
 4. Save the agent and test immediately in **GT Chat**.
 
 ## Why this matters
@@ -53,7 +53,8 @@ The tenant API reads the header row and first data row of each template CSV. Map
 | `selected_dataset_ids` / `dataset_ids` / `selected_dataset_names` / `dataset_names` | Attached datasets (UUID or dataset name match) |
 | `web_search_access` / `web_search_agent` / `web_search_enabled` | **Web search access** (`enabled` / `disabled`). When omitted, matches the Control Panel **Enable web search tool for agents by default** setting (same as a blank new agent). |
 | `web_search_model_id` / `web_search_model` | Optional override for the agent web search model (resolved like `model`) |
-| `default_memory_mode` / `memory_mode` | Default **Contextual Memory** scope for new chats (`this_conversation`, `this_agent`, `all_agents`; legacy `memory_type` values are normalized) |
+| `default_memory_mode` / `memory_mode` | Default **Contextual Memory** scope for new chats (`this_conversation`, `this_agent`, `all_agents`; legacy `memory_type` values are normalized). When the mode implies recall, **Enable Contextual Memory for this agent** is turned on after apply. |
+| `contextual_memory_allowed` | Optional explicit **Enable Contextual Memory for this agent** (`true` / `false`). When set, overrides inference from `default_memory_mode`. |
 | `vision_model_id` / `vision_model` | Agent **Vision Settings** model (resolved against tenant vision models) |
 
 **Ignored columns:** `max_tokens`, `dataset_connection`, and `category_description` are present in legacy template CSVs for compatibility but are **not** applied to Gen 3 agent records.
@@ -99,8 +100,21 @@ Inside **Agent Configs**, **Agent Settings** uses modality tabs. Model pickers l
 - **Vision Settings** — vision model for image understanding
 - **Image Generation Settings** — image creation defaults
 - **Web Search Settings** — managed public-web research tool
+- **Contextual Memory** (when the platform layer is enabled) — per-agent allow gate, default-on for new chats, and default recall scope
 
 ![Web Search Settings tab on agent configuration](gen3/images/agents-web-search-tab.png)
+
+### Contextual Memory (agent configuration)
+
+When Control Panel [Contextual Memory](gen3-admin/contextual-memory) is enabled, **Agent Settings** exposes a **Contextual Memory** section:
+
+| Control | Purpose |
+| --- | --- |
+| **Enable Contextual Memory for this agent** | Master allow for this agent. When off, the GT Chat **brain** control is hidden and memory tools cannot run for this agent—even if the platform layer is on. |
+| **On by default for new chats** | When on, new conversations start with memory enabled; when off, users opt in per chat from the brain control. |
+| **Default recall scope** | `This conversation only`, `Just conversations with this agent`, or `All my conversations` when memory is on by default. |
+
+Users can still override per conversation from the brain control when memory is allowed for the agent.
 
 ### Managed chat tools (tenant UI)
 

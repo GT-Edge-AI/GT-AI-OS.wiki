@@ -125,6 +125,8 @@ Use `Access Logs` for sign-in and activity-event review when your role includes 
 
 Use `Billing` when you are a tenant owner, the deployment has an **enterprise license**, and billing analytics are exposed. This view is analytic, not a configuration surface; Control Panel operators still own pricing and billing policy in the Control Panel [Financial Controls](gen3-admin/financial-controls) pages.
 
+The **Financial attribution** section includes a searchable, paginated **Top users by inference spend** chart with display names and emails. Use **Search users** and **Page size** above the chart; click a bar to apply the **User** filter when available.
+
 ### Review GT API usage
 
 Use the **GT API** tab when GT API is enabled for your account and you need integration traffic alongside chat and storage analytics.
@@ -139,7 +141,14 @@ Open **Contextual Memory** when you are a tenant owner or manager and need evide
 
 ## Export behavior
 
-Conversation analytics exports can be filtered before download. Apply the filters first, then export only the scope you actually need.
+Several observability tabs place **Export** actions in the **top-right of the section header** (not in the filter toolbar):
+
+- **Conversations** — **Export Results** for the filtered transcript set
+- **Access Logs** — **Export CSV** / **Export JSON**
+- **GT API** — export controls on the tab header (requests sub-tab uses **Export Results**)
+- **GT Helper** — export on the **Threads** sub-tab header
+
+Apply filters first, then export only the scope you need. Conversation analytics exports can include or omit message content via the export dialog.
 
 ## Best practices
 

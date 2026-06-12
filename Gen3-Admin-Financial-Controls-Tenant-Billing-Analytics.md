@@ -36,7 +36,8 @@ The **Billing** tab summarizes infrastructure-credit posture for the selected ob
 - **Amount Spent** — total drawdown with sub-lines for **Base fees**, **Inference**, and **Storage**.
 - **Projected infra credit burn** — forward-looking projection rows based on recent usage velocity.
 - **Budget meter** — visual usage percent with warning, critical, and hard-stop markers aligned to Control Panel thresholds.
-- **Breakdown charts and tables** — spend by model, user, managed group, and manager where the deployment attributes those dimensions; storage and multimodal sections when meters are active.
+- **Breakdown charts and tables** — spend by model (searchable, paginated bar chart), user, managed group, and manager where the deployment attributes those dimensions; storage and multimodal sections when meters are active.
+- **Financial attribution → Top users by inference spend** — searchable, paginated bar chart with display names and emails (not raw UUIDs). Click a bar to apply the top-bar **User** filter when your role allows.
 
 The selected timeframe banner shows inference spend, total tokens, and multimodal request counts for the filtered window. Tenant owners can narrow **Billing source** to Web UI (`source=ui`) or GT API (`source=api`) when the deployment exposes that filter.
 
@@ -47,6 +48,7 @@ The selected timeframe banner shows inference spend, total tokens, and multimoda
 3. Confirm **Infra Credits**, **Remaining Budget**, and **Amount Spent** match the policy you expect.
 4. Spot-check a high-traffic model row against [Model Pricing](gen3-admin/financial-controls/model-pricing) and [Provider rate cards](gen3-admin/financial-controls/provider-rate-cards).
 5. When retention pricing changed, confirm storage subtotals against [Storage pricing](gen3-admin/financial-controls/storage-pricing).
+6. Under **Financial attribution**, search **Top users by inference spend** by name or email and paginate through the full attributed user list.
 
 ### What this tab does not do
 

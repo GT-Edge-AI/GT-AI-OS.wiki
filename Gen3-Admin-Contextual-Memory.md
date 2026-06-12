@@ -23,10 +23,10 @@ When the platform layer is disabled or missing an embedding model, the brain con
 | Layer | Where configured | What it controls |
 | --- | --- | --- |
 | **1. Platform** | Control Panel **Contextual Memory** (this page) | Indexing, embeddings, summaries, TTL, auto-inject, force re-embed |
-| **2. Agent default** | Tenant [Building Agents](gen3/agents/building) → agent configuration | Default recall mode for **new** conversations (`this_conversation`, `this_agent`, `all_agents`) |
+| **2. Agent allow + default** | Tenant [Building Agents](gen3/agents/building) → **Contextual Memory** section | Whether this agent may use memory at all; default on/off for new chats; default recall scope |
 | **3. Per-conversation** | GT Chat **brain** control in the composer | User toggles memory on/off and recall scope for that thread |
 
-Platform layer must be enabled with a valid embedding model before layers 2 and 3 affect runtime behavior.
+Platform layer must be enabled with a valid embedding model before agent and per-conversation controls affect runtime behavior. When **Enable Contextual Memory for this agent** is off, the brain control stays hidden regardless of platform settings.
 
 ### Configuration
 
@@ -83,13 +83,16 @@ Control Panel pipeline status focuses on the operator helper stream; tenant obse
 
 ### Agent and chat behavior
 
-In [Building Agents](gen3/agents/building), set **default memory mode** for new chats:
+In [Building Agents](gen3/agents/building), configure the **Contextual Memory** section:
 
-- **This conversation only** — no cross-thread recall
-- **Just conversations with this agent** — agent-scoped memory search
-- **All my conversations** — user-wide recall when platform layer allows
+1. **Enable Contextual Memory for this agent** — allow or block memory for this agent (hides the brain control when off).
+2. **On by default for new chats** — start new threads with memory on or off.
+3. **Default recall scope** (when on by default):
+   - **This conversation only** — no cross-thread recall
+   - **Just conversations with this agent** — agent-scoped memory search
+   - **All my conversations** — user-wide recall when platform layer allows
 
-In GT Chat, users override per conversation with the **brain** control when the platform layer is enabled: toggle memory on/off and choose recall scope for that thread.
+In GT Chat, users override per conversation with the **brain** control when memory is allowed for the agent: toggle memory on/off and choose recall scope for that thread.
 
 Agents may invoke memory search tools when scope and platform settings allow. Activity labels such as **Searching Contextual Memory** appear in the chat timeline during recall.
 
@@ -106,7 +109,7 @@ Before enabling Contextual Memory in production:
 
 | Symptom | What to check |
 | --- | --- |
-| Brain control missing in GT Chat | Platform layer disabled or embedding model unset on this page |
+| Brain control missing in GT Chat | Platform layer disabled, embedding model unset, or agent **Enable Contextual Memory for this agent** is off |
 | Memory tools fail in agent chat | Agent default mode, per-conversation scope, and platform enablement |
 | High failed job count | Recent failures table on this page or tenant **Contextual Memory** observability tab |
 | Stale recall after model change | Run **Force re-embed all** and monitor pipeline until succeeded counts stabilize |

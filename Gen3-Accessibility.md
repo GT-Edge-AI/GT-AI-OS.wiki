@@ -35,7 +35,7 @@ Tenant owners and operators set the **default appearance** on Control Panel → 
 
 New users and sessions without a personal choice start in this default. Per-user light/dark overrides take precedence over the organization default. Tenant appearance does not change Control Panel operator chrome or compliance frames.
 
-Accent color (buttons, sidebar, chips) is configured in the same **Tenant appearance** section and applies in both light and dark modes.
+Accent color (buttons, sidebar, chips) is configured in the same **Tenant appearance** section. Light and dark mode can use **separate accent palettes**—operators may customize dark accents independently or use **Match dark accent to light**.
 
 ### Chat window preferences (summary)
 
@@ -68,8 +68,10 @@ In GT Chat, open the microphone control near the composer to access voice option
 
 | Mode | Behavior |
 | --- | --- |
-| **Normal (Speech to Text)** | Records your speech, transcribes into the composer, and stops. You review and send manually. |
-| **Full (Hands-Free Mode)** | Listens, transcribes, sends your turn automatically after a pause, waits for the agent reply, and can read the reply aloud—continuing turn by turn until you turn it off. |
+| **Normal (Speech to Text)** | Records your speech, transcribes into the composer, and stops. You review and send manually. Always available when platform STT is enabled. |
+| **Full (Hands-Free Mode)** | Listens, transcribes, sends your turn automatically after a pause, waits for the agent reply, and can read the reply aloud—continuing turn by turn until you turn it off. Available only when platform **TTS** is enabled and the agent has a resolvable TTS model. |
+
+When TTS is disabled at the platform level, the microphone popup shows **Speech to Text** only—no hands-free entry path.
 
 The popup shows current status (listening, transcribing, sending, speaking). Turn off Hands-Free Mode from the same control when you want to return to typed messages.
 
@@ -91,6 +93,7 @@ Read aloud is separate from Hands-Free Mode—you can listen to a single message
 | Transcription errors | STT provider unreachable or misconfigured | Operator checks model provider health on [Models](gen3-admin/models); retry after provider recovery |
 | No audio on read aloud | TTS disabled or silent output device | Confirm TTS enabled at platform and agent level; check OS audio output |
 | Hands-Free sends unexpectedly | Full voice mode active | Turn off **Hands-Free Mode** from the microphone control |
+| No Hands-Free option in popup | Platform TTS disabled or agent TTS unset | Enable TTS on **Platform Multimodal Settings**, set default TTS, and configure agent **Speech Settings** |
 
 Dataset audio ingestion and vision flows have separate platform gates—speech troubleshooting above applies to **GT Chat** voice and read-aloud only.
 

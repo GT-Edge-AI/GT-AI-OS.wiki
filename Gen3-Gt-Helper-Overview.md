@@ -60,6 +60,8 @@ Each completed user and assistant message in the help shelf exposes:
 - **Copy** — Places the message content on your clipboard (rich text when supported).
 - **Download DOCX** — Exports the message as a Word document.
 
+Fenced **code blocks** in assistant replies include a top-right **Copy** button (same control as [GT Chat](gen3/chat) and instructions article rendering).
+
 Export actions appear only when the message has content. They are independent of GT Chat message download behavior.
 
 ### Not an agent on the Agents page

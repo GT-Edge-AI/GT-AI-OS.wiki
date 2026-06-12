@@ -5,7 +5,7 @@
 1. Open **Datasets** and open a dataset's documents view.
 2. Review the documents table for status, preprocessing stages, errors, and duplicates.
 3. Use **View summary** to open the floating document summary panel for a selected file.
-4. Remove or replace stale files before major reviews; use bulk reprocess/delete/export when many rows need the same action.
+4. Remove or replace stale files before major reviews; use bulk reprocess/delete when many rows need the same action.
 5. Re-share or adjust group access when membership changes.
 
 ## Why this matters
@@ -31,7 +31,7 @@ Open the dataset documents view when you need to inspect the files inside one da
 
 ### Bulk document actions
 
-When you can mutate the dataset, select rows (or all visible rows) to run bulk **Reprocess**, **Delete**, or **Export JSON** from the documents modal bulk bar.
+When you can mutate the dataset, select rows (or all visible rows) to run bulk **Reprocess** or **Delete** from the documents modal bulk bar. Dataset-level **ZIP export** remains on the [Datasets](gen3/datasets) hub—not per-document JSON export.
 
 ### Floating document summary panel
 
