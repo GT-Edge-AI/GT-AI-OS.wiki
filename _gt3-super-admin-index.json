@@ -37,6 +37,12 @@
       "icon": "cpu"
     },
     {
+      "slug": "gen3-admin/ollama-host-setup",
+      "title": "Ollama Host Setup",
+      "role": "all",
+      "icon": "server"
+    },
+    {
       "slug": "gen3-admin/updates",
       "title": "Updates",
       "role": "all",
