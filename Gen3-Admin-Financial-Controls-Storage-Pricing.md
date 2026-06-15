@@ -92,5 +92,5 @@ Ask [GT Helper](gen3-admin/instructions-helper):
 - [Provider rate cards](gen3-admin/financial-controls/provider-rate-cards)
 - [Observability](gen3/observability)
 - [Datasets](gen3/datasets)
-- [Documents](gen3/documents)
+- [Datasets](gen3/datasets)
 - [GT Helper](gen3-admin/instructions-helper)

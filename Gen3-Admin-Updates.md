@@ -4,7 +4,7 @@
 
 1. Open **Updates** in the Control Panel sidebar.
 2. In interim builds where `UPDATES_UX_ENABLED` is **false**, expect an **under development** placeholder—in-control-panel deployment update orchestration is not yet generally available in the UI.
-3. For host-level upgrades today, use the self-hosted [Updating](Gen3-Self-Hosted-Updating) runbook or your GitOps release process instead of the Control Panel placeholder.
+3. For host-level upgrades today, use the [Self-Hosted Updating](gen3-admin/self-hosted-updating) runbook or your GitOps release process instead of the Control Panel placeholder.
 4. When the workspace is enabled in a future release, confirm [Backup & Restore](gen3-admin/backup-restore) posture when required, then follow the request-and-approve workflow (see appendix below).
 
 ## Why this matters
@@ -134,4 +134,4 @@ When no requests exist yet, the section states that no deployment update request
 - [Backup & Restore](gen3-admin/backup-restore)
 - [Settings](gen3-admin/settings)
 - [Dashboard](gen3-admin/dashboard)
-- [Self-Hosted updating](Gen3-Self-Hosted-Updating)
+- [Self-Hosted Updating](gen3-admin/self-hosted-updating)

@@ -43,6 +43,12 @@
       "icon": "server"
     },
     {
+      "slug": "gen3-admin/local-portable",
+      "title": "Local Portable Networking",
+      "role": "all",
+      "icon": "wifi"
+    },
+    {
       "slug": "gen3-admin/updates",
       "title": "Updates",
       "role": "all",
@@ -147,6 +153,12 @@
       "title": "Advanced Management",
       "role": "all",
       "icon": "terminal"
+    },
+    {
+      "slug": "gen3-admin/self-hosted-updating",
+      "title": "Self-Hosted Updating",
+      "role": "all",
+      "icon": "arrow-up-circle"
     },
     {
       "slug": "gen3-admin/settings",

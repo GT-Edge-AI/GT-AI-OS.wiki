@@ -74,7 +74,7 @@ It upgrades apps in place; it does not replace the Kubernetes distribution.
 
 For a guided flow, use the day-two management script (below) or `gt-ai-os-operator --update-interactive`.
 
-See also [Updates](gen3-admin/updates) and [Self-Hosted Updating](gen3/self-hosted/updating) for release-channel context.
+See also [Updates](gen3-admin/updates) and [Self-Hosted Updating](gen3-admin/self-hosted-updating) for release-channel context.
 
 ### Day-two management script
 
@@ -139,4 +139,4 @@ Confirm URLs and sign-in with `gt-ai-os-admin report --namespace <namespace>`.
 - [Updates](gen3-admin/updates)
 - [Backup & Restore](gen3-admin/backup-restore)
 - [Dashboard](gen3-admin/dashboard)
-- [Self-Hosted Updating](gen3/self-hosted/updating)
+- [Self-Hosted Updating](gen3-admin/self-hosted-updating)

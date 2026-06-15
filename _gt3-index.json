@@ -73,6 +73,11 @@
           "slug": "gen3/datasets/managing",
           "title": "Managing Dataset Content",
           "role": "all"
+        },
+        {
+          "slug": "gen3/documents",
+          "title": "Documents (migration)",
+          "role": "all"
         }
       ]
     },
