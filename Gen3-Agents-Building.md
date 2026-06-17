@@ -106,7 +106,7 @@ Inside **Agent Configs**, **Agent Settings** uses modality tabs. Model pickers l
 
 ### Contextual Memory (agent configuration)
 
-When Control Panel [Contextual Memory](gen3-admin/contextual-memory) is enabled, **Agent Settings** exposes a **Contextual Memory** section:
+When your deployment's **Contextual Memory** platform layer is enabled (Control Panel Super Admins configure indexing, embedding models, and TTL), **Agent Settings** exposes a **Contextual Memory** section:
 
 | Control | Purpose |
 | --- | --- |

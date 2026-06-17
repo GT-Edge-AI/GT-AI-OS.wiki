@@ -58,9 +58,9 @@ The available filters change with your effective scope. The **GT Helper** and **
 
 ## Contextual Memory
 
-The **Contextual Memory** tab reports indexing, embedding, and summary pipeline activity for the platform memory layer configured in Control Panel [Contextual Memory](gen3-admin/contextual-memory). It is available to **tenant owners and tenant managers** only.
+The **Contextual Memory** tab reports indexing, embedding, and summary pipeline activity for the platform memory layer configured by Control Panel Super Admins. It is available to **tenant owners and tenant managers** only.
 
-Use this tab to monitor memory job health, embedding and summary throughput, and usage within your observability scope. Configure the platform layer and per-agent defaults in [Contextual Memory](gen3-admin/contextual-memory) and [Building Agents](gen3/agents/building).
+Use this tab to monitor memory job health, embedding and summary throughput, and usage within your observability scope. Super Admins configure the platform layer from Control Panel **Contextual Memory**; configure per-agent defaults on [Building Agents](gen3/agents/building).
 
 ## GT Helper
 
@@ -160,7 +160,7 @@ Apply filters first, then export only the scope you need. Conversation analytics
 ## Related pages
 
 - [How to use GT Helper](gen3/gt-helper/overview)
-- [Contextual Memory](gen3-admin/contextual-memory)
+- [Building Agents — Contextual Memory](gen3/agents/building)
 - [Conversations](gen3/conversations)
 - [Users](gen3/users)
 - [Tenant Administration](gen3/tenant-admin)
