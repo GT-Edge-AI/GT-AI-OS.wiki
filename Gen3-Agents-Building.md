@@ -140,7 +140,6 @@ Gen 3 exposes a fixed set of **managed** tools the chat model may call during **
 | `analyze_image` | Direct vision review of images already stored in scoped datasets. | Requires vision model configuration and image-bearing documents. |
 | `generate_image` | Create a new image from a text prompt using agent or deployment image-generation defaults. | Requires image generation model configuration. |
 | `web_search` | Live public-web research through the deployment or agent web search model. | Requires deployment web search model configuration and agent **Web search access** set to **Enabled** (below). Separate from dataset retrieval. |
-| `translate_text` | Translate text through tenant-configured translation models. | Uses deployment/agent translation model routing. |
 
 **No MCP executable tools in the agent builder:** Unlike legacy flows that surfaced configurable MCP integration ids in the UI, Gen 3 tenant agent configuration does not let operators attach arbitrary MCP servers. Managed tools above are executed by the platform when policy and model capabilities allow.
 
