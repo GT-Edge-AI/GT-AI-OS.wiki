@@ -116,6 +116,20 @@ When Control Panel [Contextual Memory](gen3-admin/contextual-memory) is enabled,
 
 Users can still override per conversation from the brain control when memory is allowed for the agent.
 
+#### Memory modes and agent identity
+
+Contextual Memory has three layers: **platform** (Control Panel indexing), **agent** (this section), and **per-conversation** (brain control in GT Chat). The active mode for a chat determines what prior threads can be recalled:
+
+| Per-chat scope (brain control) | What gets recalled | Agent identity note |
+| --- | --- | --- |
+| **Memory off** (current chat only) | Only messages in the open thread | No cross-thread recall; the chat agent uses this conversation's history only. |
+| **Just conversations with this agent** | Prior chats the user had with **this same agent** | Assistant lines in recalled excerpts are that agent's prior replies. |
+| **All my conversations** | Prior chats across **every agent** the user has used | Excerpts cite **agent name • conversation title • date**. A chat agent must **not** treat assistant replies from another agent's citation as its own prior behavior—the cited agent name identifies who the user was talking to. |
+
+GT Chat injects **ACTIVE CHAT CONTEXT** at runtime so the model knows which agent it is and which memory scope is enabled. Operators configuring agents should match default scope to the job: use **Just conversations with this agent** for specialized assistants; use **All my conversations** only when cross-agent continuity is worth the attribution risk.
+
+GT Helper and tenant chat agents are separate surfaces—memory about product coaching in GT Helper is not the same as memory from a tenant chat agent unless the citation says so.
+
 ### Managed chat tools (tenant UI)
 
 Gen 3 exposes a fixed set of **managed** tools the chat model may call during **GT Chat**. The agent configuration UI does **not** expose arbitrary MCP integration pickers—operators tune behavior through datasets, modality tabs, and web search gates below.
