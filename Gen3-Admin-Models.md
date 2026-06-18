@@ -101,7 +101,6 @@ The Control Panel still contains redirect shims for `providers` and `api-keys`, 
 - Keep provider changes and default-model changes as separate operator decisions when possible.
 - Import only the models the deployment actually plans to use.
 - Review [Financial Controls](gen3-admin/financial-controls) after major model-catalog changes so pricing stays aligned.
-- Use [Model Cards](gen3-admin/model-cards) for Groq and Gemini vendor specifications; use [Model Guides](gen3-admin/model-guides) for GT AI OS workflows such as Orpheus vocal directions in tenant **Read aloud**.
 
 ## Related pages
 

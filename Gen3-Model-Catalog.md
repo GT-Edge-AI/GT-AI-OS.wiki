@@ -12,8 +12,6 @@
 
 Model Catalog is the read-only inventory of inference models published to your tenant. It helps you confirm which chat, embedding, vision, speech, and image models are available—and which ones are marked as deployment defaults—before you configure [Agents](gen3/agents) or interpret model choices in chat and [GT API](gen3/gt-api/overview).
 
-For **how to use** a specific model in GT AI OS (for example Orpheus vocal directions in **Read aloud**), see [Model Guides](gen3/model-guides). For official vendor specifications and pricing, see [Model Cards](gen3/model-cards).
-
 ## Details
 
 The tenant `Model Catalog` route (`/model-catalog`) lists inference models the deployment exposes to this tenant. The page does not add, remove, or edit models. The hero note states: **Browse only. Catalog changes are made from the control panel.**

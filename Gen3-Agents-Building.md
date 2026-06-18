@@ -118,28 +118,15 @@ Users can still override per conversation from the brain control when memory is 
 
 #### Memory modes and agent identity
 
-Contextual Memory has three layers: **platform** (Control Panel indexing), **agent** (this section), and **per-conversation** (brain control in GT Chat). The active mode for a chat determines what prior threads can be recalled. **Audience scope is explicit in the mode**—self-only modes always filter to the current user; cross-user recall requires group or all-users modes (role-gated).
+Contextual Memory has three layers: **platform** (Control Panel indexing), **agent** (this section), and **per-conversation** (brain control in GT Chat). The active mode for a chat determines what prior threads can be recalled:
 
-| Role | Per-chat scope options (when memory is on) |
-| --- | --- |
-| **Tenant user** | Memory off; **Just this agent**; **All my conversations** (self only) |
-| **Tenant manager** (no managed groups) | Same as tenant user |
-| **Tenant manager** (managed groups) | Above plus **Selected groups** (multi-select managed groups) |
-| **Tenant owner** | Above plus **Selected groups** (any tenant group) and **All users** |
-
-| Per-chat scope | What gets recalled | Agent identity note |
+| Per-chat scope (brain control) | What gets recalled | Agent identity note |
 | --- | --- | --- |
-| **Memory off** | Only the open thread | No cross-thread recall. |
-| **Just conversations with this agent** | User's prior chats with **this agent** only | Assistant lines in hits are that agent's prior replies. |
-| **All my conversations** | User's prior chats across **every agent** they use | Cross-agent citations must name the cited agent. |
-| **Selected groups** | Conversations in chosen group(s) where `conversation.group_id` matches and the message owner is a **group member** | May include other users' threads; citations name agent • title • date. |
-| **All users** (owner only) | All tenant users' conversations | Tenant-wide; citations name agent • title • date. |
+| **Memory off** (current chat only) | Only messages in the open thread | No cross-thread recall; the chat agent uses this conversation's history only. |
+| **Just conversations with this agent** | Prior chats the user had with **this same agent** | Assistant lines in recalled excerpts are that agent's prior replies. |
+| **All my conversations** | Prior chats across **every agent** the user has used | Excerpts cite **agent name • conversation title • date**. A chat agent must **not** treat assistant replies from another agent's citation as its own prior behavior—the cited agent name identifies who the user was talking to. |
 
-Managers **do not** gain cross-user recall via user delegation (`managed_by_user_id`); group governance (`teams.is_managed`, `manager_user_id`, `group_members`) is the only manager-mediated path.
-
-GT Chat injects **ACTIVE CHAT CONTEXT** at runtime so the model knows which agent it is and which memory scope is enabled.
-
-**GT Helper** uses automatic widest recall per role (no brain control): tenant user → all my conversations; tenant manager → my conversations plus managed-group conversations; tenant owner → all tenant conversations.
+GT Chat injects **ACTIVE CHAT CONTEXT** at runtime so the model knows which agent it is and which memory scope is enabled. Operators configuring agents should match default scope to the job: use **Just conversations with this agent** for specialized assistants; use **All my conversations** only when cross-agent continuity is worth the attribution risk.
 
 GT Helper and tenant chat agents are separate surfaces—memory about product coaching in GT Helper is not the same as memory from a tenant chat agent unless the citation says so.
 
