@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/observability](gen3/observability).
-
 # Observability
 
 The Observability page lets you review your activity on the platform, including conversation history, usage patterns, and storage consumption.

@@ -25,8 +25,8 @@ The Control Panel `Users` page is the deployment-wide identity workspace. It man
 - resetting MFA enrollment
 - sending password resets
 - resending welcome email
-- importing users in bulk via **Bulk Upload** (download the CSV template, fill one row per account, upload the file)
-- selecting accounts on the current page or **Select all matching** after filters to apply bulk status, MFA, or delete actions across the filtered result set
+- importing users in bulk
+- applying bulk actions to selected accounts
 
 ## Account domains
 
@@ -63,18 +63,7 @@ Disable when access should stop without deleting the historical identity record.
 
 ### Import users
 
-Use **Bulk Upload** when onboarding a prepared list of accounts:
-
-1. Choose the correct account domain (**All accounts**, **Control Panel accounts**, or **Tenant accounts**) first.
-2. Select **Bulk Upload** and download the CSV template.
-3. Fill one row per user (email, name, role, status, optional per-row password and flags per template headers).
-4. Upload the completed file and confirm the import summary.
-
-Tenant-account imports accept `tenant_owner`, `tenant_manager`, and `tenant_user` only. Control Panel imports may include operator roles. Parsed rows must match the active account tab so elevated roles are not imported through the wrong view.
-
-### Select all matching
-
-After you filter or search, row checkboxes apply to the current page. Use **Select all matching (N)** in the bulk toolbar to include every account that matches the active filters—not only the visible page—before bulk disable, MFA reset, or delete actions.
+Use bulk import when onboarding a prepared list of accounts. Make sure the CSV or pasted rows match the intended account domain so Control Panel-only roles are not imported through a tenant-only view.
 
 ## Best practices
 

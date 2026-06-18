@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/agents](gen3/agents).
-
 # Finding Agents
 
 This guide explains how to discover and browse available agents in GT AI OS.

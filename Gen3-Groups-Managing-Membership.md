@@ -39,8 +39,6 @@ The resources tab is where you share or unshare:
 - agents
 - datasets
 
-The **Shared resources** table supports bulk member-access editing: select one or more shared agents or datasets, then **Set all access on selected resources to read** or **edit** to apply the same permission level to every accepted member at once. Use **Manage access** on a row when only some members need a different level. **Add Resources** opens a nested shelf to search and bulk-share inventories without pushing the table off screen.
-
 Shared resources inherit the group's permission model, so membership and resource sharing should be reviewed together rather than as separate workflows.
 
 ## Common tasks

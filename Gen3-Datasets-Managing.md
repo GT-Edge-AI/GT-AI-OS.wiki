@@ -2,11 +2,10 @@
 
 ## Start Here
 
-1. Open **Datasets** and open a dataset's documents view.
-2. Review the documents table for status, preprocessing stages, errors, and duplicates.
-3. Use **View summary** to open the floating document summary panel for a selected file.
-4. Remove or replace stale files before major reviews; use bulk reprocess/delete when many rows need the same action.
-5. Re-share or adjust group access when membership changes.
+1. Open **Datasets** and select a dataset tile.
+2. Review the documents table for status, errors, and duplicates.
+3. Remove or replace stale files before major reviews.
+4. Re-share or adjust group access when membership changes.
 
 ## Why this matters
 
@@ -28,18 +27,6 @@ Dataset management in active Gen 3 stays inside the datasets workspace. Use the 
 ## Document-level review
 
 Open the dataset documents view when you need to inspect the files inside one dataset. This is the right place to confirm whether ingestion succeeded and whether old material should be removed.
-
-### Bulk document actions
-
-When you can mutate the dataset, select rows (or all visible rows) to run bulk **Reprocess** or **Delete** from the documents modal bulk bar. Dataset-level **ZIP export** remains on the [Datasets](gen3/datasets) hub—not per-document JSON export.
-
-### Floating document summary panel
-
-**View summary** on a document row opens a draggable, resizable floating panel with the generated summary text. Use it to skim long corpora without leaving the documents table.
-
-### Preprocessing progress stages
-
-While ingestion runs, the progress column shows human-readable stages such as **Queued for processing**, **Preparing document**, **Reading document**, **Analyzing images**, **Transcribing audio**, **Generating embeddings**, **Generating summary**, and **Finalizing**. Wait for **Ready** (or resolve **Processing failed**) before relying on retrieval in [GT Chat](gen3/chat).
 
 ## Dataset-level review
 

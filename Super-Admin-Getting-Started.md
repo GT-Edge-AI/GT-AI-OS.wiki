@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3-admin/getting-started](gen3-admin/getting-started).
-
 # Getting Started
 
 > **Note:** These instructions are placeholders and have not been QA'd. Full and correct Super Admin instructions will be provided in v2.0.37.

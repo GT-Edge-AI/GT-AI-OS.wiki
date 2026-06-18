@@ -38,4 +38,4 @@ Mock assessments train operators and validate agent behavior before live events.
 
 - [Document Review](gen3/workflows/document-review)
 - [Diagram Review](gen3/workflows/diagram-review)
-- [GT Helper](gen3/gt-helper/overview) — ask how to configure assessment agents in your tenant
+- [GT Helper](gen3/agents/helper-agent) — ask how to configure assessment agents in your tenant

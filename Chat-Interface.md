@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/chat](gen3/chat).
-
 # Chat Interface
 
 The chat interface is your primary way of interacting with AI agents in GT AI OS.

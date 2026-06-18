@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3-admin/licenses](gen3-admin/licenses).
-
 # License Management
 
 View your deployment ID, activate licenses, and manage seat allocations from the License page.

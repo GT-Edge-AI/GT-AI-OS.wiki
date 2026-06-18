@@ -49,5 +49,5 @@ Upload keys authorize dataset targets (`datasets:write`) or conversation-scoped 
 
 - [GT API Overview](gen3/gt-api/overview)
 - [Keys and Access](gen3/gt-api/keys-and-access)
-- [Compatibility Matrix](gen3/gt-api/compatibility-matrix)
+- [OpenAI Compatibility](gen3/gt-api/openai-compatibility)
 - [Building Agents](gen3/agents/building)

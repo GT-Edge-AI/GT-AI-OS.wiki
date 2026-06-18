@@ -16,6 +16,6 @@ This legacy page is no longer part of the indexed Gen 3 tenant corpus.
 
 ## Use these active pages instead
 
-- [Observability](gen3/observability) for the live manager-and-owner analytics route, including the **GT Helper** tab for **?** help-shelf usage ([GT Helper](gen3/gt-helper/overview))
+- [Observability](gen3/observability) for the live manager-and-owner analytics route, including the **GT Helper (Tenant)** tab for **?** help-shelf usage ([GT Helper](gen3/agents/helper-agent))
 - [Tenant Manager Guide](gen3/tenant-admin/tenant-managers) for delegated investigation guidance
 - [Tenant Owner Guide](gen3/tenant-admin/tenant-owners) for tenant-wide governance investigations

@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/datasets](gen3/datasets).
-
 # Datasets
 
 Datasets are collections of documents that provide knowledge to AI agents. This guide helps you create, manage, and share datasets in GT AI OS.

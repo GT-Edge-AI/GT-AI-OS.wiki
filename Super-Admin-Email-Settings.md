@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3-admin/email-settings](gen3-admin/email-settings).
-
 # Email Settings
 
 Configure SMTP for password reset emails, welcome emails, and system notifications. Email functionality is essential for Enterprise features.

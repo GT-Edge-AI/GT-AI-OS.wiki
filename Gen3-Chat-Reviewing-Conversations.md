@@ -42,10 +42,6 @@ Gen 3 currently exposes export actions in both places:
 
 Use chat exports for immediate handoff of the current thread. Use the conversations page for broader historical review and reporting.
 
-### Single-response export shape
-
-When you download **only the current assistant response** from GT Chat (response mode in the download menu), the export contains the answer text and optional preceding user prompt—not **Conversation Title** lines, per-message timestamps, or full-thread labels. Choose **conversation** mode (or export from [Conversations](gen3/conversations)) when you need titles, connected-dataset sections, and labeled transcript rows for audit packets.
-
 ## Recommended review pattern
 
 1. Finish the live exchange in [GT Chat](gen3/chat).

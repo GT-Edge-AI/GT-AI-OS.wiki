@@ -4,7 +4,7 @@
 
 1. Open **Agents** → sidebar **Configuration** (or **Agent Configuration** view).
 2. Select **Create Agent** and choose **Agent Configs** for a blank form or **Agent Templates** to preload from the catalog.
-3. Set instructions, model, datasets, category (create, edit, or delete inline when allowed), modality tabs, and **Web Search Settings** as needed.
+3. Set instructions, model, datasets, modality tabs, and **Web Search Settings** as needed.
 4. Save the agent and test immediately in **GT Chat**.
 
 ## Why this matters
@@ -42,7 +42,7 @@ The tenant API reads the header row and first data row of each template CSV. Map
 | --- | --- |
 | `name` | Agent name |
 | `description` | Description |
-| `category` | Category (or create inline in the agent editor via **+ Create new category…**) |
+| `category` | Category |
 | `tags` | Tags (comma- or pipe-delimited) |
 | `model` / `model_id` | Chat model (resolved against tenant chat models by id, model id, or display name) |
 | `prompt_template` / `system_prompt` / `systemprompt` | System prompt |
@@ -53,8 +53,7 @@ The tenant API reads the header row and first data row of each template CSV. Map
 | `selected_dataset_ids` / `dataset_ids` / `selected_dataset_names` / `dataset_names` | Attached datasets (UUID or dataset name match) |
 | `web_search_access` / `web_search_agent` / `web_search_enabled` | **Web search access** (`enabled` / `disabled`). When omitted, matches the Control Panel **Enable web search tool for agents by default** setting (same as a blank new agent). |
 | `web_search_model_id` / `web_search_model` | Optional override for the agent web search model (resolved like `model`) |
-| `default_memory_mode` / `memory_mode` | Default **Contextual Memory** scope for new chats (`this_conversation`, `this_agent`, `all_agents`; legacy `memory_type` values are normalized). When the mode implies recall, **Enable Contextual Memory for this agent** is turned on after apply. |
-| `contextual_memory_allowed` | Optional explicit **Enable Contextual Memory for this agent** (`true` / `false`). When set, overrides inference from `default_memory_mode`. |
+| `default_memory_mode` / `memory_mode` | Default **Contextual Memory** scope for new chats (`this_conversation`, `this_agent`, `all_agents`; legacy `memory_type` values are normalized) |
 | `vision_model_id` / `vision_model` | Agent **Vision Settings** model (resolved against tenant vision models) |
 
 **Ignored columns:** `max_tokens`, `dataset_connection`, and `category_description` are present in legacy template CSVs for compatibility but are **not** applied to Gen 3 agent records.
@@ -93,42 +92,15 @@ Templates preload text and defaults only—they do not create datasets or publis
 
 ## Agent capabilities and tools
 
-Inside **Agent Configs**, **Agent Settings** uses modality tabs. Model pickers label deployment defaults as **Default Vision Model**, **Default STT Model**, **Default TTS Model**, **Default Image Generation Model**, and **Default Web Search Model** so you can distinguish platform baselines from explicit per-agent overrides.
+Inside **Agent Configs**, **Agent Settings** uses modality tabs:
 
 - **Chat Model Settings** — chat model, temperature, system prompt
 - **STT / TTS Settings** — speech input and output models
 - **Vision Settings** — vision model for image understanding
 - **Image Generation Settings** — image creation defaults
 - **Web Search Settings** — managed public-web research tool
-- **Contextual Memory** (when the platform layer is enabled) — per-agent allow gate, default-on for new chats, and default recall scope
 
 ![Web Search Settings tab on agent configuration](gen3/images/agents-web-search-tab.png)
-
-### Contextual Memory (agent configuration)
-
-When your deployment's **Contextual Memory** platform layer is enabled (Control Panel Super Admins configure indexing, embedding models, and TTL), **Agent Settings** exposes a **Contextual Memory** section:
-
-| Control | Purpose |
-| --- | --- |
-| **Enable Contextual Memory for this agent** | Master allow for this agent. When off, the GT Chat **brain** control is hidden and memory tools cannot run for this agent—even if the platform layer is on. |
-| **On by default for new chats** | When on, new conversations start with memory enabled; when off, users opt in per chat from the brain control. |
-| **Default recall scope** | `This conversation only`, `Just conversations with this agent`, or `All my conversations` when memory is on by default. |
-
-Users can still override per conversation from the brain control when memory is allowed for the agent.
-
-#### Memory modes and agent identity
-
-Contextual Memory has three layers: **platform** (Control Panel indexing), **agent** (this section), and **per-conversation** (brain control in GT Chat). The active mode for a chat determines what prior threads can be recalled:
-
-| Per-chat scope (brain control) | What gets recalled | Agent identity note |
-| --- | --- | --- |
-| **Memory off** (current chat only) | Only messages in the open thread | No cross-thread recall; the chat agent uses this conversation's history only. |
-| **Just conversations with this agent** | Prior chats the user had with **this same agent** | Assistant lines in recalled excerpts are that agent's prior replies. |
-| **All my conversations** | Prior chats across **every agent** the user has used | Excerpts cite **agent name • conversation title • date**. A chat agent must **not** treat assistant replies from another agent's citation as its own prior behavior—the cited agent name identifies who the user was talking to. |
-
-GT Chat injects **ACTIVE CHAT CONTEXT** at runtime so the model knows which agent it is and which memory scope is enabled. Operators configuring agents should match default scope to the job: use **Just conversations with this agent** for specialized assistants; use **All my conversations** only when cross-agent continuity is worth the attribution risk.
-
-GT Helper and tenant chat agents are separate surfaces—memory about product coaching in GT Helper is not the same as memory from a tenant chat agent unless the citation says so.
 
 ### Managed chat tools (tenant UI)
 
@@ -140,6 +112,7 @@ Gen 3 exposes a fixed set of **managed** tools the chat model may call during **
 | `analyze_image` | Direct vision review of images already stored in scoped datasets. | Requires vision model configuration and image-bearing documents. |
 | `generate_image` | Create a new image from a text prompt using agent or deployment image-generation defaults. | Requires image generation model configuration. |
 | `web_search` | Live public-web research through the deployment or agent web search model. | Requires deployment web search model configuration and agent **Web search access** set to **Enabled** (below). Separate from dataset retrieval. |
+| `translate_text` | Translate text through tenant-configured translation models. | Uses deployment/agent translation model routing. |
 
 **No MCP executable tools in the agent builder:** Unlike legacy flows that surfaced configurable MCP integration ids in the UI, Gen 3 tenant agent configuration does not let operators attach arbitrary MCP servers. Managed tools above are executed by the platform when policy and model capabilities allow.
 
@@ -148,7 +121,7 @@ Gen 3 exposes a fixed set of **managed** tools the chat model may call during **
 The managed `web_search` tool runs only when:
 
 1. **Deployment model** — Control Panel **Models → Default Models** selects a web search model (and may enable web search for new agents by default; see [Models](gen3-admin/models)).
-2. **Agent access** — **Web Search → Web search access** is **Enabled** for that agent (the UI exposes only **Enabled** and **Disabled**—no inherit mode). New agents start **Enabled** or **Disabled** according to the Control Panel **Enable web search tool for agents by default** setting.
+2. **Agent access** — **Web Search → Web search access** is **Enabled** for that agent. New agents start **Enabled** or **Disabled** according to the Control Panel **Enable web search tool for agents by default** setting.
 
 If deployment web search is off or the agent access is **Disabled**, chat will not invoke `web_search` for that agent even when the user asks for current events.
 
@@ -211,4 +184,4 @@ After every meaningful change:
 - [Sharing Agents](gen3/agents/sharing)
 - [Using Datasets in Chat](gen3/chat/using-datasets)
 - [Control Panel Models](gen3-admin/models)
-- [GT Helper](gen3/gt-helper/overview)
+- [GT Helper](gen3/agents/helper-agent)

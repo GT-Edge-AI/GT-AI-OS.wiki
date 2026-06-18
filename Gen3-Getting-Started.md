@@ -7,11 +7,10 @@
 - Feel free to browse any version manual as you wish.
 
 1. Open the tenant app and confirm you can reach **Agents**, **Datasets**, and **Conversations** from the sidebar.
-2. Set your preferred **light or dark** appearance from the account menu ([Accessibility](gen3/accessibility)); operators configure the organization default and accent branding in Control Panel **Settings**.
-3. Read the core workspaces table below and open the page that matches your first task.
-4. Pin favorite agents and datasets ([Agents](gen3/agents), [Datasets](gen3/datasets)) before long chat sessions.
-5. Review [How to Build Your AI Workflow](gen3/workflows) for document review, diagrams, and mock assessments.
-6. Configure external integrations in [GT API](gen3/gt-api/overview) when your account has GT API enabled and tools must call tenant models outside the UI.
+2. Read the core workspaces table below and open the page that matches your first task.
+3. Pin favorite agents ([Agents](gen3/agents)) and create or verify datasets before long chat sessions.
+4. Review [How to Build Your AI Workflow](gen3/workflows) for document review, diagrams, and mock assessments.
+5. Configure external integrations in [GT API](gen3/gt-api/overview) when your account has GT API enabled and tools must call tenant models outside the UI.
 
 ## Why this matters
 
@@ -20,10 +19,6 @@ Getting Started orients you to the **active Gen 3 route surface** so you do not 
 ## Details
 
 GT AI OS Gen 3 keeps the familiar GT2 pattern of working through agents and datasets, but the tenant shell now exposes that work through a smaller set of route-level workspaces. This instructions set documents only the pages that are actively surfaced in the current Gen 3 tenant experience.
-
-### Page headers without subtitles
-
-Tenant workspaces use a unified **page header** (nav icon + title + optional meta chips and actions). Gen 3 removed marketing subtitles under main titles—expect the `h1` and in-page guidance, not a second descriptive line under every page name. Deeper context lives in section cards, filter toolbars, or linked articles.
 
 ## Sidebar layout
 
@@ -63,14 +58,13 @@ When collapsed, the rail shows icon buttons for **Agents** (flyout with the same
 | [Groups](gen3/groups) | Collaborate with other users, manage invitations, and share agents or datasets into a group. | Sidebar **Groups**. |
 | [Model Catalog](gen3/model-catalog) | Browse read-only inference models, deployment defaults by capability, providers, and modality summaries. | **Management → Model Catalog** (alongside **Observability**, **Users**, and **Groups**). |
 | [Conversations](gen3/conversations) | Search, review, reopen, and export stored conversation history. | Sidebar **Conversations**. |
-| [Observability](gen3/observability) | Review usage, conversation, storage, access, GT API, billing, and **GT Helper** analytics within your role scope. | **Management → Observability** (all signed-in roles; tabs vary by role). |
+| [Observability](gen3/observability) | Review usage, conversation, storage, access, GT API, billing, and **GT Helper (Tenant)** analytics within your role scope. | **Management → Observability** (all signed-in roles; tabs vary by role). |
 | [Users](gen3/users) | Manage tenant accounts when you are a tenant owner or tenant manager. | **Management → Users** (owners and managers only). |
 | [Account Settings](gen3/settings) | Review tenant policy, profile-facing details, and account-recovery settings. | User account menu at the bottom of the sidebar (**Settings** for tenant owners, **Profile** for other roles)—not a sidebar nav item. |
-| [Accessibility](gen3/accessibility) | Per-user light/dark override, chat speech guidance, and layout pointers to Chat Window Preferences. | Account menu **Light mode** / **Dark mode** toggles. |
 | [Support](gen3/getting-support) | Reach support contacts and use built-in help/reporting paths. | Support menu / footer links. |
 | [GT API](gen3/gt-api/overview) | Publish inference names, manage API keys, and integrate OpenAI-compatible clients (`/gt-api`). | Primary sidebar link between **Conversations** and **Management** when **GT API is enabled** for your account (`gtApiEnabled`). |
 | [How to Build Your AI Workflow](gen3/workflows) | Follow guided sequences for document review, diagram review, and mock assessments. | Instructions drawer / help shelf. |
-| [GT Helper](gen3/gt-helper/overview) | Ask product questions in the **?** help shelf; browse the full wiki from the account menu. | **?** bubble on the tenant shell. |
+| [GT Helper](gen3/agents/helper-agent) | Search wiki articles, open page suggestions, or ask the role-scoped helper. | **?** bubble on the tenant shell. |
 
 ![Tenant Help shelf opened from the question-mark bubble](gen3/images/instructions-help-shelf.png)
 
@@ -120,7 +114,6 @@ Gen 2 and Gen 3 instructions remain live in parallel during migration. Gen 3 pag
 - [Groups](gen3/groups)
 - [Model Catalog](gen3/model-catalog)
 - [GT API](gen3/gt-api/overview)
-- [Accessibility](gen3/accessibility)
 - [How to Build Your AI Workflow](gen3/workflows)
-- [GT Helper](gen3/gt-helper/overview)
+- [GT Helper](gen3/agents/helper-agent)
 - [Support](gen3/getting-support)

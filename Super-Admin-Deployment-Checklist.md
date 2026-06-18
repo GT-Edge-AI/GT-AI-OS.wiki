@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3-admin/getting-started](gen3-admin/getting-started).
-
 # Deployment Checklist
 
 This checklist ensures your GT AI OS installation is secure and fully configured. Complete these steps in order after installation.

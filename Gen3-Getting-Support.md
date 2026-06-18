@@ -40,7 +40,7 @@ If you do not see Contact support, the deployment has not published a support po
 | Need | Best path |
 | --- | --- |
 | Learn how a page or workflow works | Open **Instructions** |
-| Conversational in-app help on the current screen | [GT Helper](gen3/gt-helper/overview) — **?** help shelf |
+| Conversational in-app help on the current screen | [GT Helper](gen3/agents/helper-agent) — **?** help shelf |
 | Reach an operator or help desk | Open **Contact support** |
 | Report a bad chat response or runtime issue | Use the in-chat **Report** action, then send the report through your support path |
 | Confirm tenant policy or recovery posture | Review [Account Settings](gen3/settings) |
@@ -81,7 +81,7 @@ The support menu is driven by Control Panel email settings. If it is absent, you
 
 ## Related pages
 
-- [GT Helper](gen3/gt-helper/overview)
+- [GT Helper](gen3/agents/helper-agent)
 - [GT Chat](gen3/chat)
 - [Conversations](gen3/conversations)
 - [Account Settings](gen3/settings)

@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/chat/reviewing-conversations](gen3/chat/reviewing-conversations).
-
 # Managing Conversations
 
 This guide covers how to manage your conversation history in GT AI OS.

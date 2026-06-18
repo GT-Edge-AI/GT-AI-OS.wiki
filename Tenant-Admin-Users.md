@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/users](gen3/users).
-
 # User Management
 
 As a Tenant Admin, you can manage users within your organization. This guide covers all aspects of user management.

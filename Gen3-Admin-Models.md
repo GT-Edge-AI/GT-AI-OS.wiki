@@ -3,10 +3,9 @@
 ## Start Here
 
 1. Open **Models** (canonical provider and registry workspace).
-2. On **Inference Providers**, create or verify provider connectivity (use LAN-reachable endpoints for local hosts—not in-cluster bridge DNS names).
+2. On **Inference Providers**, create or verify provider connectivity.
 3. On **Configured Models**, import or enable models tenants may use.
 4. On **Default Models**, set deployment-wide chat, embedding, vision, and GT Helper defaults.
-5. On **Platform Multimodal Settings**, confirm vision, STT, TTS, and image-generation gates match what tenants should see in chat and agent builders.
 
 ![Control Panel Models workspace tabs](gen3-admin/images/cp-models.png)
 
@@ -18,14 +17,13 @@ Models replaces legacy separate provider/API-key pages—tenant agents and GT AP
 
 `Models` is the active Gen 3 operator workspace for inference-provider integration, configured model registry management, and deployment default model selection. In the current Control Panel, this page absorbs the old provider and API-key workflows instead of splitting them across separate destinations.
 
-## The four active tabs
+## The three active tabs
 
 | Tab | What it controls |
 | --- | --- |
 | `Inference Providers` | provider catalog, credentials, connectivity tests, discovery, and chat-auth validation |
-| `Configured Models` | model registry entries, imports, manual adds, quick discovery adds, enablement, deletion, and **select all matching** bulk actions |
-| `Default Models` | deployment-wide default chat, embedding, vision, GT Helper, STT, TTS, image-generation, and web search model choices |
-| `Platform Multimodal Settings` | deployment gates for vision, STT, TTS, and image generation (all enabled by default); when disabled, tenant chat and agent modality UX hides matching controls and APIs return explicit deployment messages |
+| `Configured Models` | model registry entries, imports, manual adds, quick discovery adds, enablement, and deletion |
+| `Default Models` | deployment-wide default chat, embedding, vision, GT Helper, STT, TTS, and image-generation model choices |
 
 ## Inference Providers
 
@@ -40,10 +38,6 @@ Use the providers tab to:
 
 Preloaded providers can also expose a reset-to-default-endpoint action when catalog defaults should be restored.
 
-### Local LAN providers (Ollama, vLLM, SGLang, llama.cpp)
-
-Self-hosted inference providers expect a **LAN-reachable IP or hostname** with the correct port and path (for example `http://192.168.1.50:11434` for Ollama). Do **not** use `localhost`, `127.0.0.1`, or in-cluster `local-*` bridge DNS names as the production endpoint—those bridge URLs were removed from defaults so operators enter real network addresses. QuickStart and universal baseline apply leave local providers unconfigured until you save a LAN endpoint. See [Ollama Host Setup](gen3-admin/ollama-host-setup) when discovery fails after endpoint entry.
-
 ## Configured Models
 
 Use the configured models tab to:
@@ -53,18 +47,6 @@ Use the configured models tab to:
 - import models from a configuration bundle
 - discover models from an upstream provider and import selected entries
 - enable, disable, or delete registry entries
-- select rows on the current page, then use **Select all matching** to apply bulk actions across the filtered registry (not only the visible page)
-
-## Platform Multimodal Settings
-
-Super Admins use this tab to enable or disable deployment-wide multimodal capabilities:
-
-- **Vision models** — `analyze_image`, vision agent tabs, and image-bearing dataset ingestion UX
-- **STT models** — microphone and hands-free voice input in GT Chat
-- **TTS models** — **Read aloud** on assistant messages
-- **Image generation models** — **Create Image** in chat and image-generation agent settings
-
-Text-only dataset ingestion remains available when vision is disabled. Changes propagate to tenant agent builders, GT Chat, and GT API modality routes.
 
 ## Default Models
 
@@ -76,7 +58,7 @@ Super Admins can set:
 - **Default LLM** — deployment-wide text model when a flow does not specify one.
 - **Default GT Helper model** (`defaultInstructionsHelperModelId`) — chat-capable model used by the integrated **?** help shelf when users ask [GT Helper](gen3-admin/instructions-helper) in the tenant app or Control Panel. If this field is unset or invalid, **Ask helper** returns `503` with a configuration error until an enabled chat-text model is selected.
 - **Default STT**, **Default TTS**, and **Default image generation model** — speech and image flows that omit explicit model selections.
-- **Default web search** — **off by default**. When enabled, selects a deployment web search model. Each agent still requires **Web search access** set to **Enabled** (not merely inheriting a deployment default) before **`web_search`** runs in chat. New agents start **Enabled** or **Disabled** according to the **Enable web search tool for agents by default** toggle on this tab.
+- **Default web search** — **off by default**. When enabled, selects a web search model agents may inherit; each agent still requires **Allow this agent to use web search** and an enabled/inherit web search mode before **`web_search`** runs in chat.
 
 ![Control Panel Default Models web search defaults section](gen3-admin/images/cp-default-models-web-search.png)
 

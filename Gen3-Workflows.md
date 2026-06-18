@@ -6,7 +6,7 @@
 2. Pick a workflow guide below that matches your goal.
 3. Prepare [Datasets](gen3/datasets) and [Agents](gen3/agents) before opening [GT Chat](gen3/chat).
 4. For external tools, plan a [GT API](gen3/gt-api/overview) rollout (requires **GT API enabled** on your account) instead of manual chat steps.
-5. Use the **?** help shelf ([GT Helper](gen3/gt-helper/overview)) when you want conversational guidance inside the app.
+5. Use the **?** help shelf ([GT Helper](gen3/agents/helper-agent)) when you want conversational guidance inside the app.
 
 ![Tenant Help shelf for workflow guidance](gen3/images/instructions-help-shelf.png)
 
@@ -14,18 +14,7 @@
 
 GT AI OS is flexible; most failures come from skipping setup (no dataset, wrong agent, missing paperclip attachment). These workflow articles give **repeatable sequences** for the use cases operators ask about most—document review, diagram review, and mock assessments—using the same Gen 3 routes you already have in the tenant app.
 
-They are **instructional patterns**, not a shipped multi-step automation product. Full workflow orchestration in the tenant `/workflows` route remains on the product roadmap when your deployment enables it.
-
 ## Details
-
-### Product vs instructions (read this first)
-
-| Surface | What it is today |
-| --- | --- |
-| **These wiki workflow articles** | Human-guided playbooks—prepare datasets/agents, then execute in GT Chat |
-| **Tenant `/workflows` automation** | Roadmap product feature for repeatable orchestration definitions; may be absent or gated in your build |
-
-Do not assume a wiki article implies a one-click automation tile exists in the tenant app.
 
 ### Workflow guides
 
@@ -44,7 +33,7 @@ Do not assume a wiki article implies a one-click automation tile exists in the t
 
 ### Structured automation elsewhere
 
-When workflow automation ships broadly, the tenant `/workflows` route will expose multi-step definitions separate from these instructional guides. Until then, treat chat plus the articles above as the supported path. Use chat for exploratory work; revisit this page when your release notes announce orchestration GA.
+The tenant route `/workflows` (when enabled in your deployment) may expose multi-step automation definitions separate from these instructional guides. Use chat for exploratory work; use workflow automation when your tenant ships repeatable orchestration in that workspace.
 
 ### Related pages
 

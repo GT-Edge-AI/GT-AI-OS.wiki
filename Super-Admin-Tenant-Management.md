@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3-admin/users](gen3-admin/users).
-
 # Tenant Management
 
 Manage your organization's tenants from the Tenants page. Tenants represent separate organizations or divisions within your GT AI OS deployment.

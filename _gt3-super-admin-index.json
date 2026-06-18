@@ -13,12 +13,6 @@
       "icon": "layout-dashboard"
     },
     {
-      "slug": "gen3-admin/quickstart",
-      "title": "QuickStart Setup Guide",
-      "role": "all",
-      "icon": "list-checks"
-    },
-    {
       "slug": "gen3-admin/users",
       "title": "Users",
       "role": "all",
@@ -35,18 +29,6 @@
       "title": "Models",
       "role": "all",
       "icon": "cpu"
-    },
-    {
-      "slug": "gen3-admin/ollama-host-setup",
-      "title": "Ollama Host Setup",
-      "role": "all",
-      "icon": "server"
-    },
-    {
-      "slug": "gen3-admin/local-portable",
-      "title": "Local Portable Networking",
-      "role": "all",
-      "icon": "wifi"
     },
     {
       "slug": "gen3-admin/updates",
@@ -80,11 +62,6 @@
           "slug": "gen3-admin/financial-controls/storage-pricing",
           "title": "Storage Pricing",
           "role": "all"
-        },
-        {
-          "slug": "gen3-admin/financial-controls/tenant-billing-analytics",
-          "title": "Tenant Billing Analytics",
-          "role": "all"
         }
       ]
     },
@@ -113,18 +90,6 @@
       "icon": "clipboard-list"
     },
     {
-      "slug": "gen3-admin/helper-settings",
-      "title": "GT Helper Settings",
-      "role": "all",
-      "icon": "settings-2"
-    },
-    {
-      "slug": "gen3-admin/contextual-memory",
-      "title": "Contextual Memory",
-      "role": "all",
-      "icon": "brain"
-    },
-    {
       "slug": "gen3-admin/helper-usage",
       "title": "CTP Helper Usage",
       "role": "all",
@@ -147,18 +112,6 @@
       "title": "GT Helper",
       "role": "all",
       "icon": "help-circle"
-    },
-    {
-      "slug": "gen3-admin/advanced-management",
-      "title": "Advanced Management",
-      "role": "all",
-      "icon": "terminal"
-    },
-    {
-      "slug": "gen3-admin/self-hosted-updating",
-      "title": "Self-Hosted Updating",
-      "role": "all",
-      "icon": "arrow-up-circle"
     },
     {
       "slug": "gen3-admin/settings",

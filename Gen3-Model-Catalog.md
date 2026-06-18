@@ -4,8 +4,8 @@
 
 1. Open **Management → Model Catalog** from the tenant sidebar (alongside **Observability**, **Users**, and **Groups** when those routes are visible to your role).
 2. Read the **Default model by capability** strip at the top to see which models are currently marked default for chat, embeddings, vision, speech-to-text, text-to-speech, and image generation.
-3. Use the shared **filter toolbar** (search with icon, provider/model-type/default/source/country dropdowns, match-count pill, **Reset all**) to narrow the catalog table.
-4. Click a column header to sort when you need a different table ordering.
+3. Use search and the filter dropdowns to narrow the catalog table when you need a specific provider, model type, default status, source, or country.
+4. Click a column header to sort; use **Reset all** when filters hide the model you expected.
 5. When you need to change what appears here, ask a Control Panel operator to update [Models](gen3-admin/models)—this tenant page is browse-only.
 
 ## Why this matters
@@ -79,8 +79,6 @@ The table lists one row per unique model (deduplicated across intents). Columns:
 Empty metadata cells show an em dash (`—`).
 
 ## Filters and sort
-
-Model Catalog uses the same **gt2-agent-filter-toolbar** pattern as [Agents](gen3/agents), [Datasets](gen3/datasets), [Users](gen3/users), and [Conversations](gen3/conversations): one card-style toolbar row with consistent control sizing, adorned search, facet dropdowns, an active-filter count pill, and **Reset all**.
 
 ### Search
 

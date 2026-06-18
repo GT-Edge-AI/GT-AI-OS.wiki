@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/observability](gen3/observability).
-
 # Observability (Tenant Admin)
 
 This section covers Tenant Admin-specific Observability features. For general usage (viewing your own activity, conversations, and storage), see [Observability](observability).

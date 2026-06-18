@@ -1,5 +1,3 @@
-> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/datasets/managing](gen3/datasets/managing).
-
 # Managing Documents
 
 This guide covers how to add, manage, and organize documents within datasets.

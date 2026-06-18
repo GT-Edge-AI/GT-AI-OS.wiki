@@ -32,11 +32,6 @@
           "slug": "gen3/chat/reviewing-conversations",
           "title": "Reviewing and Exporting Conversations",
           "role": "all"
-        },
-        {
-          "slug": "gen3/chat/preferences",
-          "title": "Chat Window Preferences",
-          "role": "all"
         }
       ]
     },
@@ -55,6 +50,11 @@
           "slug": "gen3/agents/sharing",
           "title": "Sharing Agents",
           "role": "all"
+        },
+        {
+          "slug": "gen3/agents/helper-agent",
+          "title": "GT Helper",
+          "role": "all"
         }
       ]
     },
@@ -72,11 +72,6 @@
         {
           "slug": "gen3/datasets/managing",
           "title": "Managing Dataset Content",
-          "role": "all"
-        },
-        {
-          "slug": "gen3/documents",
-          "title": "Documents (migration)",
           "role": "all"
         }
       ]
@@ -313,25 +308,6 @@
           "role": "all"
         }
       ]
-    },
-    {
-      "slug": "gen3/gt-helper",
-      "title": "GT Helper",
-      "role": "all",
-      "icon": "help-circle",
-      "children": [
-        {
-          "slug": "gen3/gt-helper/overview",
-          "title": "How to use GT Helper",
-          "role": "all"
-        }
-      ]
-    },
-    {
-      "slug": "gen3/accessibility",
-      "title": "Accessibility",
-      "role": "all",
-      "icon": "eye"
     },
     {
       "slug": "gen3/settings",
