@@ -37,7 +37,7 @@ The coach is **not** a modal stepper that replaces the underlying UI. You config
 ### Sidebar and dashboard reminders
 
 - **QuickStart** appears in the Control Panel sidebar for Super Admins while setup is incomplete. The label includes completion percent (for example `QuickStart (64%)`) until QuickStart is finished.
-- The [Dashboard](gen3-admin/dashboard) shows a **Platform default models incomplete** banner when deployment default models are missing. Use **Open QuickStart** or **Default Models** from that banner to resolve blockers before tenants ingest datasets or chat.
+- A compact **header alert strip** (under the top bar) shows when deployment default models are missing. Use **QuickStart** or **Default Models** from that strip to resolve blockers before tenants ingest datasets or chat.
 
 ### Automatic step skipping
 
@@ -45,6 +45,7 @@ The platform runs **setup probes** in the background. When a probe confirms a st
 
 | Probe signal | Step advanced |
 | --- | --- |
+| Enterprise license active | Activate license (optional; skipped when continuing on Basic) |
 | Groq API key stored | Groq free-tier API key |
 | NVIDIA NIM API key stored | NVIDIA NIM free-tier API key (when required for your profile) |
 | Free-tier models discovered | Discover free-tier models |
@@ -53,6 +54,7 @@ The platform runs **setup probes** in the background. When a probe confirms a st
 | `groq/compound` configured | Groq Compound verification |
 | At least one `tenant_owner` | Tenant users |
 | SMTP configured or explicitly skipped | Email / SMTP |
+| Helper LLM and web-search models configured | GT Helper settings |
 | Deployment profile selected | Deployment profile |
 
 Manual-confirmation steps (Ollama host setup, Ollama discovery, model pricing review, helper settings) still allow **Next** once you confirm the work on the target page.
@@ -95,6 +97,7 @@ Choose a profile on the **Deployment profile** step. The profile adjusts which o
 | Step | Primary workspace | Wiki / related |
 | --- | --- | --- |
 | Welcome | QuickStart overview | [Getting Started](gen3-admin/getting-started) |
+| Activate license (optional) | **License** | [Licenses](gen3-admin/licenses) |
 | Apply universal baseline | QuickStart | [Models](gen3-admin/models) |
 | Deployment profile | QuickStart | [Models](gen3-admin/models) |
 | Groq free-tier API key | **Models** → Inference Providers | [Models](gen3-admin/models) |
@@ -105,8 +108,8 @@ Choose a profile on the **Deployment profile** step. The profile adjusts which o
 | Platform default models | **Models** → Default Models | [Models](gen3-admin/models) |
 | Free-tier model pricing | **Financial Controls** → pricing | [Model pricing](gen3-admin/financial-controls/model-pricing) |
 | Groq Compound verification | **Models** | [Models](gen3-admin/models) |
-| Tenant users | **Users** | [Users](gen3-admin/users) |
 | Email / SMTP | **Email Settings** | [Email Settings](gen3-admin/email-settings) |
+| Tenant users | **Users** | [Users](gen3-admin/users) |
 | GT Helper settings | **GT Helper Settings** | [GT Helper Settings](gen3-admin/helper-settings) |
 | Paid providers (optional) | **Models** | [Models](gen3-admin/models) |
 | Complete | **Dashboard** | [Dashboard](gen3-admin/dashboard) |
@@ -117,7 +120,7 @@ QuickStart is complete when all **required** steps for your deployment profile a
 
 - Tenant dataset creation may fail without default embedding and vision models.
 - **Ask GT Helper** may return `503` until a valid default helper LLM is configured.
-- The dashboard default-models banner remains visible for Super Admins.
+- The header default-models alert remains visible for Super Admins until defaults are saved.
 
 After completion, use [Financial Controls](gen3-admin/financial-controls), [Updates](gen3-admin/updates), and [Getting Started](gen3-admin/getting-started) for ongoing operations.
 
