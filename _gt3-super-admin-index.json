@@ -37,6 +37,25 @@
       "icon": "cpu"
     },
     {
+      "slug": "gen3-admin/model-guides",
+      "title": "Model Guides",
+      "role": "all",
+      "icon": "book-open",
+      "children": [
+        {
+          "slug": "gen3-admin/model-guides/orpheus-v1-english",
+          "title": "Orpheus v1 English (Vocal Directions)",
+          "role": "all"
+        }
+      ]
+    },
+    {
+      "slug": "gen3-admin/model-cards",
+      "title": "Model Cards",
+      "role": "all",
+      "icon": "library"
+    },
+    {
       "slug": "gen3-admin/ollama-host-setup",
       "title": "Ollama Host Setup",
       "role": "all",

@@ -57,6 +57,22 @@ When you reset to online defaults, the Control Panel backend refreshes cached sn
 
 OpenRouter is consulted first for OpenRouter providers. Other providers use LiteLLM catalog, then the raw GitHub JSON. Manual rows are preserved on background sync unless you force an online reset.
 
+### OpenRouter: catalog fallback vs actual billing
+
+For models whose inference provider is **OpenRouter**, GT AI OS uses two different price sources:
+
+| Phase | Price source | Purpose |
+| --- | --- | --- |
+| **Pre-request reservation** | Model pricing row (catalog-synced or manual) | Hold infrastructure credits before inference runs |
+| **Post-request settlement (chat)** | OpenRouter `usage.cost` from the API response | Authoritative billed amount when present |
+| **Settlement fallback** | Model pricing row | Used only when `usage.cost` is missing or zero |
+
+**Catalog sync does not set your bill.** OpenRouter returns per-request `usage.cost` in chat completion responses (final chunk when streaming). The resource cluster passes that through at settlement (`costSource: provider_passthrough`). The Model Pricing workspace rates are **fallback estimates** for reservations and for the rare case where OpenRouter omits `usage.cost`.
+
+**What the OpenRouter catalog import actually contains:** GT AI OS reads `pricing.prompt` and `pricing.completion` from `GET /api/v1/models`. [OpenRouter documents](https://openrouter.ai/docs/guides/overview/models) this top-level `pricing` object as the **lowest listed** prompt/completion price across all OpenRouter endpoints for that model slug — a catalog floor, not the price of any single routed request. Per-endpoint rates (which can be higher) live under `GET /api/v1/models/{author}/{slug}/endpoints`. OpenRouter’s model-list **sort** options (for example `pricing-low-to-high`) use a separate weighted average across pricing dimensions for ordering the catalog; that sort metric is **not** what GT AI OS imports.
+
+After **Reset … to online defaults**, auto-priced OpenRouter rows show a status reason explaining this fallback behavior. Token price inputs for OpenRouter models are labeled as catalog floor / fallback rates.
+
 ### Reset to online defaults workflow
 
 1. Optionally filter to the provider or status you care about.
@@ -100,13 +116,14 @@ The **Capabilities** and **Method** columns summarize request type, pricing meth
 
 ### Compound model rows
 
-**Groq Compound** (`groq/compound`) and similar compound routers show **Groq Compound underlying model overrides**. Each underlying model lists:
+**Groq Compound** (`groq/compound`) and similar compound routers show:
 
-- Display name and model key
-- Whether pricing comes from a **configured model** row or **manual** override
-- Per-underlying input and output token price per 1M
+- **Groq Compound underlying model overrides** — per-underlying input and output token price per 1M
+- **Groq Compound built-in tool pricing** — per-invocation charges for tools reported in Compound inference responses (advanced search, basic search, visit website, code execution, browser automation)
 
-Configure prices for underlying models in [Models](gen3-admin/models) when possible; use compound overrides when chargeback must differ from the child model catalog row.
+Each underlying model lists display name, model key, whether pricing comes from a **configured model** row or **manual** override, and editable token prices. Built-in tool rows list the tool name/key and an editable **price per invocation** (defaults match Groq list pricing).
+
+Configure prices for underlying models in [Models](gen3-admin/models) when possible; use compound overrides when chargeback must differ from the child model catalog row or Groq tool list prices.
 
 ### CSV bulk edit
 
