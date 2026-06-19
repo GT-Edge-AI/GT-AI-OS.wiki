@@ -76,6 +76,7 @@ Placeholder PNGs may ship in the repo until operators replace them with RKE2 cap
 | `gen3-admin/images/cp-helper-usage.png` | [CTP Helper Usage](gen3-admin/helper-usage) |
 | `gen3-admin/images/cp-updates.png` | [Updates](gen3-admin/updates) |
 | `gen3-admin/images/cp-backup-restore.png` | [Backup & Restore](gen3-admin/backup-restore) |
+| `gen3-admin/images/cp-broadcast-compose-html-mode.png` | [Email Settings](gen3-admin/email-settings) — Compose broadcast with **HTML** mode selected (v3.0.6-stable formatting workaround) |
 
 Replace files in place when refreshing captures; do not rename without updating every embed.
 
