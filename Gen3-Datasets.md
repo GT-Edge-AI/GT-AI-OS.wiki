@@ -2,8 +2,8 @@
 
 ## Start Here
 
-1. Open **Datasets** from the tenant sidebar.
-2. Create a dataset for each logical corpus (project, unit, assessment cycle).
+1. Open **Datasets** from the tenant sidebar — use **quick view** for favorite tiles or **detailed view** for the full hub.
+2. Create a dataset for each logical corpus (project, unit, assessment cycle); pick, create (**+ Create new category…**), edit, or delete categories inline when editing metadata (creators manage their categories; tenant owners manage any).
 3. Upload or import documents ([Uploading and Importing Documents](gen3/datasets/uploading)).
 4. Attach datasets in chat or agent defaults when you are ready to query them.
 
@@ -27,9 +27,18 @@ Datasets are the active Gen 3 retrieval boundary for tenant documents. The curre
 
 ## How the page is organized
 
+### Quick view and detailed view
+
+Mirroring [Agents](gen3/agents), Datasets exposes:
+
+- **Quick view** (`?view=quick`) — favorite dataset tiles, **Add Favorites**, **Custom** sort with drag reorder
+- **Detailed view** (`?view=detailed`) — full hub with create/import/export/delete actions
+
+Sidebar **Datasets** submenu links to the same two views.
+
 ### Dataset list and filters
 
-The page includes GT2-style search and filter controls so you can narrow the list by ownership, category, tags, access posture, and sort order before opening a specific dataset.
+The shared agent-style filter toolbar lets you narrow the list by search, category, tags, **access** (`All` / **Mine** / **Organization**), and sort order. Filter and sort choices **persist per browser** so returning operators keep their last posture.
 
 ### Bulk actions
 
@@ -43,11 +52,12 @@ Opening a dataset's document modal lets you inspect the current document list, u
 
 ### Create a dataset
 
-1. Open `Datasets`.
+1. Open `Datasets` (detailed view).
 2. Select **Create Dataset**.
 3. Enter the dataset name and optional description.
-4. Choose the access posture and any required group shares.
-5. Save the dataset.
+4. Choose a category from the catalog, select **+ Create new category…** to add one inline, or use **Edit category** / **Delete category** when your role allows.
+5. Choose the access posture and any required group shares.
+6. Save the dataset.
 
 ### Add source material
 

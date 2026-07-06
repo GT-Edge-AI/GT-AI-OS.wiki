@@ -63,4 +63,4 @@ Before creating keys, confirm:
 
 - [GT API Overview](gen3/gt-api/overview)
 - [Published Endpoints](gen3/gt-api/published-endpoints)
-- [OpenAI Compatibility](gen3/gt-api/openai-compatibility)
+- [OpenAI Compatibility](gen3/gt-api/compatibility-matrix)

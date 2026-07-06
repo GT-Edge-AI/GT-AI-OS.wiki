@@ -2,17 +2,21 @@
 
 ## Start Here
 
-1. Pick your **platform preset** below (`4gb-minimum`, `v100-16gb`, `dgx-spark`, or `rtx-pro-6000-96gb`).
-2. Run the **one-shot install script** on the Ubuntu GPU host.
-3. **Pull models** — always include `embeddinggemma` for GT AI OS embeddings.
-4. In Control Panel **Models → Inference Providers**, set the Ollama **base URL** to a cluster-routable address (see [Point GT AI OS at the host](#point-gt-ai-os-at-the-host)).
-5. **Discover models** on the Configured Models tab.
+1. Pick your **platform preset** below: [4gb-minimum](#4gb-minimum), [v100-16gb](#v100-16gb), [dgx-spark](#dgx-spark), or [rtx-pro-6000-96gb](#rtx-pro-6000-96gb).
+2. On the Ubuntu GPU host, install Ollama and apply the preset systemd override so Ollama listens on `0.0.0.0:11434`.
+3. Pull **`embeddinggemma`** (required for GT AI OS embeddings) plus at least one chat model for your VRAM tier.
+4. In Control Panel **Models → Inference Providers**, edit the **Ollama** provider and set **Base URL** to `http://<host-lan-ip>:11434` (operator-entered LAN address—no in-cluster bridge URL).
+5. Run **Test connection**, then **Discover** on **Configured Models**. Confirm models appear before setting the deployment default embedding model in [Models](gen3-admin/models).
 
 ## Why this matters
 
-GT AI OS uses Ollama for local embeddings and optional on-prem chat. The Control Panel discovers models from a reachable Ollama root URL (`http://host:11434`, not an OpenAI-style `/v1` path). Pods reach the host through the `local-ollama` bridge when local-network inference is enabled.
+GT AI OS uses Ollama for on-premises embeddings and optional local chat inference. The Control Panel discovers models from a reachable Ollama **root** URL (`http://host:11434`, not an OpenAI-style `/v1` path). Cluster pods must route to the host’s LAN IP and port you configure—operators enter that endpoint explicitly in **Inference Providers**.
 
-## Pick your platform
+Without `embeddinggemma` (or another enabled embedding model) and a valid provider URL, dataset ingestion, contextual memory, and default embedding selection will fail or remain incomplete in [QuickStart](gen3-admin/quickstart).
+
+## Details
+
+### Pick your platform
 
 | Anchor | When to use | Typical VRAM |
 | --- | --- | --- |
@@ -265,19 +269,21 @@ Always pull **`embeddinggemma`** before setting the deployment default embedding
 
 ## Point GT AI OS at the host
 
-| Context | Base URL |
+GT AI OS does **not** use in-cluster bridge URLs for Ollama. The operator enters the host’s routable LAN endpoint in Control Panel **Models → Inference Providers**.
+
+| Where you test | URL |
 | --- | --- |
-| **RKE2 / GT AI OS on same host** (local bridge enabled) | `http://local-ollama:11434` |
-| **LAN inference host** (pods route to explicit IPv4) | `http://<host-lan-ip>:11434` |
+| **Control Panel Ollama provider Base URL** | `http://<host-lan-ip>:11434` (example: `http://192.168.1.50:11434`) |
 | **On the Ollama host shell** | `http://127.0.0.1:11434` |
 
-In Control Panel **Models → Inference Providers**, edit the Ollama provider:
+Configuration checklist:
 
 - **Base URL** must be the server **root** (no `/v1` suffix).
 - **Models listing path** is typically `/api/tags` for Ollama.
-- Run **Test connection**, then **Discover** on the Configured Models tab.
+- Use an IPv4 address pods can route to from the cluster network—not `localhost` from the cluster’s perspective.
+- Run **Test connection**, then **Discover** on the **Configured Models** tab.
 
-See also [Models](gen3-admin/models).
+See [Models](gen3-admin/models) and the Ollama discovery step in [QuickStart](gen3-admin/quickstart).
 
 ---
 
@@ -294,12 +300,13 @@ See also [Models](gen3-admin/models).
 
 | Symptom | What to check |
 | --- | --- |
-| **Connection refused** from Control Panel or pods | Confirm `OLLAMA_HOST=0.0.0.0:11434`; host firewall disabled for lab/LAN; `curl http://<lan-ip>:11434/api/tags` from another machine on the LAN |
-| **`local-ollama` service missing** | Cluster deployed with local-network inference; `kubectl get svc local-ollama -n <namespace>` |
-| **Wrong bridge target IP** | `kubectl get endpointslice -n <namespace> -l kubernetes.io/service-name=local-ollama` — endpoint must match a host IP pods can route to |
+| **Connection refused** from Control Panel | Confirm `OLLAMA_HOST=0.0.0.0:11434` in the systemd override; `systemctl is-active ollama`; from another machine on the LAN: `curl http://<lan-ip>:11434/api/tags` |
+| **Firewall blocking port 11434** | Lab scripts disable **ufw** / **firewalld** for trusted LANs; in production, allow TCP `11434` only from cluster node subnets |
+| **Wrong endpoint in Control Panel** | Base URL must be `http://<lan-ip>:11434` without `/v1`; rediscover after correcting |
+| **Pods cannot reach host IP** | Verify cluster nodes route to the Ollama host subnet; avoid NAT-only addresses pods cannot reach |
+| **Empty model list after discovery** | Run `ollama pull embeddinggemma` and at least one chat model on the host; retry discovery |
 | **OOM or 503 under load** | Lower `OLLAMA_NUM_PARALLEL`, then `OLLAMA_MAX_LOADED_MODELS`, then `OLLAMA_CONTEXT_LENGTH` in the systemd override |
-| **Empty model list after discovery** | Run `ollama pull embeddinggemma` (and at least one chat model) on the host; retry discovery |
-| **DGX / driver issues** | `nvidia-smi` healthy; reinstall NVIDIA driver stack if GPU not visible to Ollama |
+| **GPU not visible to Ollama** | Run `nvidia-smi` on the host; reinstall NVIDIA driver stack if the GPU is missing |
 
 After OOM or slow responses: reduce parallelism first, then loaded-model count, then context length.
 
@@ -308,3 +315,9 @@ After OOM or slow responses: reduce parallelism first, then loaded-model count, 
 ## Security note
 
 Disabling **ufw** / **firewalld** is intended for **trusted lab or LAN** inference hosts. Do not expose port `11434` to the public internet without TLS and access control in front.
+
+## Related pages
+
+- [Models](gen3-admin/models)
+- [QuickStart](gen3-admin/quickstart)
+- [Contextual Memory](gen3-admin/contextual-memory)

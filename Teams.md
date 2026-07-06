@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/groups](gen3/groups).
+
 # Teams
 
 Teams in GT AI OS enable collaborative work with shared agents, datasets, and resources. This guide explains how to work effectively with teams.

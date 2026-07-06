@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3-admin/advanced-management](gen3-admin/advanced-management).
+
 # Troubleshooting
 
 Find solutions to common Control Panel issues. For general GT AI OS problems, see the main Troubleshooting documentation.

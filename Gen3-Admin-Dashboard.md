@@ -3,8 +3,9 @@
 ## Start Here
 
 1. Open **Dashboard** after sign-in.
-2. Scan health, version, and alert cards first.
-3. Drill into failing components before changing configuration elsewhere.
+2. Scan the **quick-view** KPI widgets and detail panels first.
+3. If you see **Platform default models incomplete**, use **Open QuickStart** or the sidebar **QuickStart** item before tenants ingest datasets or chat.
+4. Drill into failing components before changing configuration elsewhere.
 
 ## Why this matters
 
@@ -16,15 +17,37 @@ The Control Panel dashboard is the operator landing page for deployment posture.
 
 ## What the current dashboard shows
 
-The active Gen 3 dashboard summarizes:
+The active Gen 3 dashboard uses compact **quick-view** widgets instead of a long list of static quick links. Each widget is clickable and routes to the relevant Control Panel workspace.
 
-- total users
-- enabled users
-- license status
-- license seat usage
-- license expiry
+### KPI strip
 
-It also exposes quick links into the highest-value admin pages.
+The top row summarizes:
+
+- **Users** — total and enabled counts
+- **Active sessions** — recent sign-in activity (7-day window)
+- **Providers** — total and enabled inference providers
+- **Models** — total and enabled configured models
+- **License** — status, seats, and expiry posture
+- **Compliance** — whether compliance mode is enabled and which framework is active
+
+### Detail panels
+
+Below the KPI strip, stacked panels add drill-down context:
+
+- **Users** — role breakdown (operator vs tenant roles)
+- **Models & providers** — deployment default model IDs with configured/disabled status, plus registry enabled/total counts by model type
+- **License** — seat usage and grace-period signals
+- **Compliance** — framework label and ISO 42001 add-on posture
+- **Access activity** — 7-day authentication summary
+- **Recent authentication events** — latest sign-in/session events
+
+### Platform default models banner
+
+When deployment default models are incomplete, the dashboard shows a **Platform default models incomplete** banner with **Open QuickStart** and a link to **Default Models**. Resolve this before tenants rely on chat, embeddings, or GT Helper defaults. See [QuickStart](gen3-admin/quickstart).
+
+### Sidebar QuickStart and collapsible navigation
+
+Super Admins with incomplete setup see **QuickStart** in the Control Panel sidebar (with completion percent until finished). The Control Panel sidebar can collapse to an icon-only rail via the chevron toggle; your preference persists in the browser.
 
 ## When to use the dashboard
 
@@ -58,6 +81,8 @@ The dashboard is not a full operational console. It does not replace the detaile
 
 ## Related pages
 
+- [QuickStart](gen3-admin/quickstart)
 - [Users](gen3-admin/users)
+- [Models](gen3-admin/models)
 - [License](gen3-admin/licenses)
 - [Financial Controls](gen3-admin/financial-controls)

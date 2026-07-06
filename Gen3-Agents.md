@@ -2,11 +2,12 @@
 
 ## Start Here
 
-1. Open **Agents** and stay on **Favorite Agents** for daily launches.
-2. Select **Add Favorites**.
+1. Open **Agents** — use the **quick view** (`?view=quick`) for favorite tiles or **detailed view** (`?view=detailed`) for the full catalog.
+2. Select **Add Favorites** from the quick view or sidebar.
 3. Add your desired agents or select all, then click **Save Selection**.
-4. Switch to **Agent Configuration** when you need to edit instructions, models, or datasets.
-5. Launch **GT Chat** from an agent card to validate behavior.
+4. Reorder favorites with **Custom** sort (drag tiles) or pick another sort mode; filters persist in the browser across visits.
+5. Switch to **Agent Configuration** when you need to edit instructions, models, or datasets.
+6. Launch **GT Chat** from an agent card to validate behavior.
 
 ![Agents favorites and Add Favorites flow](gen3/images/agents-favorites.png)
 
@@ -16,7 +17,7 @@ Agents define how work runs; favorites reduce friction for repeated missions wit
 
 ## Details
 
-Agents are still the main reusable work unit in Gen 3. The active tenant `Agents` page combines two workflows: a quick **Favorite Agents** view for day-to-day use and a full **Agent Configuration** view for creating, editing, importing, exporting, and organizing agents.
+Agents are still the main reusable work unit in Gen 3. The active tenant `Agents` page combines two routed views—**quick view** favorites and **detailed view** configuration—plus a shared filter toolbar (search, category, tags, group, **access**, sort) whose state persists per browser.
 
 ## What the page is for
 
@@ -31,13 +32,17 @@ Use `Agents` to:
 
 ## The two active views
 
-### Favorite Agents
+### Quick view (Favorite Agents)
 
-This is the operator-facing quick workspace. It shows only the agents you have pinned as favorites so you can move into chat quickly without browsing the full catalog every time.
+The default `?view=quick` workspace shows draggable favorite tiles. Sort modes include recent usage, name, rating, and **Custom** (manual tile order persisted per user). The filter toolbar stays available even when no favorites are selected so you can search the catalog before pinning agents.
 
-### Agent Configuration
+### Detailed view (Agent Configuration)
 
-This is the deeper workspace. Use it when you need to build an agent, review its attached datasets, change sharing posture, or manage imports and exports.
+The `?view=detailed` workspace is the deeper catalog and editor. Use it when you need to build an agent, review attached datasets, change sharing posture, or manage imports and exports.
+
+### Shared filters and access
+
+Quick and detailed views share one filter state (search, category, tags, group, sort). An **Access** dropdown (`All` / **Mine** / **Organization**) narrows the catalog the same way as [Datasets](gen3/datasets). Filter choices persist in `localStorage` so returning to the page restores your last posture.
 
 ## Common tasks
 
@@ -92,6 +97,6 @@ If a chat answer is missing the right source material, the fix is often in [Data
 
 - [Building Agents](gen3/agents/building)
 - [Sharing Agents](gen3/agents/sharing)
-- [GT Helper](gen3/agents/helper-agent)
+- [GT Helper](gen3/gt-helper/overview)
 - [GT Chat](gen3/chat)
 - [Datasets](gen3/datasets)

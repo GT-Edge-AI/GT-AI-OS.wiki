@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/agents/sharing](gen3/agents/sharing).
+
 # Sharing Agents
 
 This guide explains how to share your agents with team members and across your organization.

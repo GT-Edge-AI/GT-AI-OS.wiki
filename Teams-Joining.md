@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/groups/managing-membership](gen3/groups/managing-membership).
+
 # Joining Teams
 
 This guide explains how to join teams and accept team invitations in GT AI OS.

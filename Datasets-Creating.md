@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/datasets/uploading](gen3/datasets/uploading).
+
 # Creating Datasets
 
 This guide walks you through creating and setting up datasets in GT AI OS step by step.

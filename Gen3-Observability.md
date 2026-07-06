@@ -3,9 +3,8 @@
 ## Start Here
 
 1. Open **Management → Observability** from the tenant sidebar (all signed-in tenant roles can reach this route).
-2. Read the scope banner at the top—it explains whether you see tenant-wide, managed-group, or personal activity.
-3. Select the analytics tab available to your role (see the table below).
-4. Apply filters before exporting or sharing summaries.
+2. Select the analytics tab available to your role (see the table below).
+3. Apply filters before exporting or sharing summaries.
 
 ## Why this matters
 
@@ -13,7 +12,7 @@ Observability gives every tenant role evidence about usage and activity within t
 
 ## Details
 
-The tenant `Observability` route is the active Gen 3 analytics workspace at **Management → Observability**. All signed-in roles can open it from the sidebar, but **tabs, filters, and data scope depend on your tenant role** and whether GT API is enabled for your account.
+The tenant **Observability** route is the active Gen 3 analytics workspace at **Management → Observability**. All signed-in roles can open it from the sidebar, but **tabs, filters, and data scope depend on your tenant role**, whether GT API is enabled for your account, and whether the deployment has an **enterprise license** (for the Billing tab).
 
 ## Tabs by role
 
@@ -22,14 +21,17 @@ The tenant `Observability` route is the active Gen 3 analytics workspace at **Ma
 | `Usage Overview` | Yes | Yes | Yes |
 | `Conversations` | Yes | Yes | Yes |
 | `Storage` | Yes | Yes | Yes |
+| `Contextual Memory` | Yes | Yes | No |
 | `Access Logs` | Yes | No | Yes |
 | `GT API` | Yes (when GT API enabled) | Yes (when GT API enabled) | Yes (when GT API enabled) |
-| `Billing` | Yes | No | No |
-| `GT Helper (Tenant)` | Yes | Yes | Yes |
+| `Billing` | Yes (when enterprise licensed) | No | No |
+| `GT Helper` | Yes | Yes | Yes |
 
-The **GT API** tab appears only when your account has **GT API enabled** (`gtApiEnabled`). If GT API is off for your tenant, owner and user roles still see the other tabs listed above; managers never see Access Logs or Billing regardless of GT API. **GT Helper (Tenant)** is visible for every signed-in tenant role and does not depend on GT API enablement.
+The **GT API** tab appears only when your account has **GT API enabled** (`gtApiEnabled`). The **Billing** tab appears only for **tenant owners** when the deployment reports an active **enterprise license** (`enterpriseLicensed`). Managers never see Access Logs or Billing regardless of GT API or license status. **GT Helper** is visible for every signed-in tenant role and does not depend on GT API enablement.
 
-![Observability GT Helper (Tenant) tab with Usage and Threads](gen3/images/observability-helper-tab.png)
+![Observability GT Helper tab with Usage and Threads sub-tabs](gen3/images/observability-helper-tab.png)
+
+![Observability Contextual Memory tab with pipeline status and usage](gen3/images/observability-memory-tab.png)
 
 ## Scope is role-aware
 
@@ -52,13 +54,19 @@ The page can expose:
 - agent filter
 - search within conversation analytics
 
-The available filters change with your effective scope. The **GT Helper (Tenant)** tab honors the same time range, managed-group, and user filters as the other analytics tabs.
+The available filters change with your effective scope. The **GT Helper** and **Contextual Memory** tabs honor the same time range, managed-group, and user filters as the other analytics tabs.
 
-## GT Helper (Tenant)
+## Contextual Memory
 
-The **GT Helper (Tenant)** tab reports activity from the tenant app **?** help shelf only—the wiki-grounded [instructions helper](gen3/agents/helper-agent) opened from the fixed **?** bubble on the tenant shell. It does **not** include Control Panel **CTP Helper** traffic from the Control Panel instructions help shelf.
+The **Contextual Memory** tab reports indexing, embedding, and summary pipeline activity for the platform memory layer configured by Control Panel Super Admins. It is available to **tenant owners and tenant managers** only.
 
-Helper inference and embedding burn is tagged with `requestMode=instructions_helper`. Use this tab when you need analytics on **Ask helper** threads, not when you are reviewing favorited chat agents or GT Chat conversations.
+Use this tab to monitor memory job health, embedding and summary throughput, and usage within your observability scope. Super Admins configure the platform layer from Control Panel **Contextual Memory**; configure per-agent defaults on [Building Agents](gen3/agents/building).
+
+## GT Helper
+
+The **GT Helper** tab reports activity from the tenant app **?** help shelf only—the wiki-grounded instructions helper opened from the fixed **?** bubble on the tenant shell. It does **not** include Control Panel GT Helper traffic from the Control Panel instructions help shelf.
+
+Helper inference and embedding burn is tagged with `requestMode=instructions_helper`. Use this tab when you need analytics on **GT Helper** chat threads, not when you are reviewing favorited chat agents or GT Chat conversations.
 
 The tab has two sub-tabs: **Usage** and **Threads**.
 
@@ -82,7 +90,7 @@ The **Threads** sub-tab lists helper conversation threads for your current filte
 
 ### Scope and user filter
 
-**GT Helper (Tenant)** uses the same observability scope as the other tabs:
+**GT Helper** uses the same observability scope as the other tabs:
 
 - **Tenant Owner** — tenant-wide helper activity; **User** filter and **Top users** drill-down apply.
 - **Tenant Manager with managed groups** — helper activity within the selected managed group; may filter by user within that scope.
@@ -115,7 +123,9 @@ Use `Access Logs` for sign-in and activity-event review when your role includes 
 
 ### Review billing analytics
 
-Use `Billing` when you are a tenant owner and the deployment exposes billing data. This view is analytic, not a configuration surface; Control Panel operators still own pricing and billing policy in the Control Panel `Financial Controls` page.
+Use `Billing` when you are a tenant owner, the deployment has an **enterprise license**, and billing analytics are exposed. This view is analytic, not a configuration surface; Control Panel operators still own pricing and billing policy in the Control Panel [Financial Controls](gen3-admin/financial-controls) pages.
+
+The **Financial attribution** section includes a searchable, paginated **Top users by inference spend** chart with display names and emails. Use **Search users** and **Page size** above the chart; click a bar to apply the **User** filter when available.
 
 ### Review GT API usage
 
@@ -123,22 +133,34 @@ Use the **GT API** tab when GT API is enabled for your account and you need inte
 
 ### Review instructions helper usage
 
-Open **GT Helper (Tenant)** when you need evidence about **?** shelf **Ask helper** traffic: token burn, cited wiki topics, per-user activity (when your role allows), settled helper billing, or full helper transcripts. This is separate from **Conversations** (favorited agent chat) and from Control Panel CTP Helper observability.
+Open **GT Helper** when you need evidence about **?** shelf chat traffic: token burn, cited wiki topics, per-user activity (when your role allows), settled helper billing, or full helper transcripts. This is separate from **Conversations** (favorited agent chat) and from Control Panel CTP Helper observability.
+
+### Review contextual memory pipeline
+
+Open **Contextual Memory** when you are a tenant owner or manager and need evidence about memory indexing, embedding jobs, summary generation, or memory-related token burn within your scope.
 
 ## Export behavior
 
-Conversation analytics exports can be filtered before download. Apply the filters first, then export only the scope you actually need.
+Several observability tabs place **Export** actions in the **top-right of the section header** (not in the filter toolbar):
+
+- **Conversations** — **Export Results** for the filtered transcript set
+- **Access Logs** — **Export CSV** / **Export JSON**
+- **GT API** — export controls on the tab header (requests sub-tab uses **Export Results**)
+- **GT Helper** — export on the **Threads** sub-tab header
+
+Apply filters first, then export only the scope you need. Conversation analytics exports can include or omit message content via the export dialog.
 
 ## Best practices
 
 - Start broad, then narrow with filters once you see the overall pattern.
 - Use observability for trend analysis and [Conversations](gen3/conversations) for thread-by-thread review.
 - Treat managed-group scope as an intentional governance boundary, not a data-quality issue.
-- Escalate to a tenant owner if you need tenant-wide visibility or billing tabs for an investigation.
+- Escalate to a tenant owner if you need tenant-wide visibility or the Billing tab for an investigation.
 
 ## Related pages
 
-- [GT Helper](gen3/agents/helper-agent)
+- [How to use GT Helper](gen3/gt-helper/overview)
+- [Building Agents — Contextual Memory](gen3/agents/building)
 - [Conversations](gen3/conversations)
 - [Users](gen3/users)
 - [Tenant Administration](gen3/tenant-admin)

@@ -4,11 +4,8 @@
 
 ### Self-Hosted deployment
 * [Installation](Gen3-Self-Hosted-Installation)
-  * [Install — Local LAN](GT-Edge-AI-Operating-System-Gen-3-Self-Hosted-Installation)
-  * [Install — Local Portable](Gen3-Self-Hosted-Install-Local-Portable)
-  * [Install — NAT & DNS](Gen3-Self-Hosted-Install-NAT-DNS)
+  * [Install — Local LAN](Gen3-Self-Hosted-Install-Local-LAN)
   * [Install — Cloudflare](Gen3-Self-Hosted-Install-Cloudflare)
-  * [Install — mixed ingress](Gen3-Self-Hosted-Install-Mixed)
 * [Updating](Gen3-Self-Hosted-Updating)
 * [Control Panel setup](Gen3-Self-Hosted-Control-Panel)
 

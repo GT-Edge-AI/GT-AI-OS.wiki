@@ -17,6 +17,7 @@ Conversation history is the system of record for what the agent said, when, and 
 
 ## What the page supports
 
+- standardized **filter toolbar** (same agent-style pattern as [Users](gen3/users) and [Model Catalog](gen3/model-catalog)): search with icon, agent/dataset/time dropdowns, match-count pill, and **Reset all**
 - searching titles and message content
 - filtering by agent, dataset, and time window
 - reviewing the selected conversation transcript

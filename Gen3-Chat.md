@@ -3,10 +3,11 @@
 ## Start Here
 
 1. Open **GT Chat** and select an agent.
-2. Attach datasets or upload files if the task needs source material.
-3. Wait for document processing to finish before the next prompt when uploads are pending.
-4. Send your prompt and review the streamed response.
-5. Use copy, download, or report actions on assistant messages when needed.
+2. Tune layout and density in **Chat Window Preferences** ([Chat Preferences](gen3/chat/preferences)); set light/dark appearance from the account menu ([Accessibility](gen3/accessibility)).
+3. Attach datasets or upload files if the task needs source material.
+4. Wait for document processing to finish before the next prompt when uploads are pending.
+5. Send your prompt and review the streamed response.
+6. Use copy, download, **Create Image**, voice input, or report actions on assistant messages when needed.
 
 ![Paperclip and dataset attachment in chat](gen3/images/chat-paperclip.png)
 
@@ -25,7 +26,12 @@ GT Chat is the live execution surface—agent, conversation, datasets, uploads, 
 - launches chat from an agent card or favorite agent
 - attaches existing datasets to the current conversation
 - uploads files into a chat-created or user-selected dataset
-- shows response actions such as copy, download, and report
+- shows response actions such as copy, download, **Create Image** (when image generation is enabled), **Read aloud**, and report
+- supports **Speech to Text** when STT models are enabled; **Hands-Free Mode** additionally requires platform TTS and a resolvable agent TTS model
+- allows **read-only** accounts to upload conversation-scoped files when a tenant owner enables **Chat Upload Access** on the user record
+- keeps assistant **message actions sticky** at the top of the transcript viewport while you scroll long answers
+- renders **generated images below assistant text** in the message body (artifacts follow the markdown answer)
+- shows a **Copy** button on fenced code blocks in assistant replies (top-right of each code block)
 
 Conversation history still exists outside chat, but the dedicated history route is [Conversations](gen3/conversations), not a separate documents or workflow page.
 
@@ -58,11 +64,22 @@ The chat sidebar keeps recent conversations close to the live workspace. Use it 
 
 ### Assistant message actions
 
-Completed assistant messages can expose:
+Completed assistant messages expose a sticky action row (configurable in [Chat Preferences](gen3/chat/preferences)):
 
-- **Copy** to place the rendered answer on your clipboard
-- **Download** to export the conversation content in supported formats
-- **Report** to capture the prompt/response pair for support investigation
+- **Copy** — place the rendered answer on your clipboard
+- **Copy** (code blocks) — copy fenced code from assistant replies without selecting text manually
+- **Read aloud** — TTS playback when deployment STT/TTS gates allow
+- **Download** — export the single response or full conversation (see [Reviewing and Exporting Conversations](gen3/chat/reviewing-conversations))
+- **Create Image** — generate an image artifact from the assistant answer when image generation is enabled
+- **Report Chat Issue** — capture the prompt/response pair for support investigation
+
+### Voice mode
+
+When STT is enabled, the composer microphone supports **Speech to Text** (single utterance). **Hands-Free Mode** (continuous listen → transcribe → send → optional read-aloud loop) appears only when platform **TTS** is also enabled and the agent has a resolvable TTS model—otherwise the popup title is **Speech to Text** only and a second microphone click closes the bubble instead of entering hands-free. Status text in the voice popup shows listening, transcribing, and active hands-free states when applicable. Voice features require Platform Multimodal Settings and agent speech configuration—see [Accessibility](gen3/accessibility).
+
+### Read-only chat uploads
+
+Read-only tenant users normally cannot mutate catalogs, but owners may allow **chat dataset uploads** per user. When enabled, read-only users can attach conversation-scoped files through the paperclip flow without gaining dataset edit rights elsewhere. Owners manage this on [Users](gen3/users) (per-user edit shelf or **Bulk Chat Upload Access**).
 
 ## Working safely with uploads
 
@@ -86,6 +103,8 @@ Uploaded files do not become instantly searchable. Gen 3 blocks the next message
 
 ## Learn more
 
+- [Chat Window Preferences](gen3/chat/preferences)
+- [Accessibility](gen3/accessibility)
 - [Starting Conversations](gen3/chat/starting-conversations)
 - [Using Datasets in Chat](gen3/chat/using-datasets)
 - [Reviewing and Exporting Conversations](gen3/chat/reviewing-conversations)

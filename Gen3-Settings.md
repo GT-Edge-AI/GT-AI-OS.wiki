@@ -3,9 +3,10 @@
 ## Start Here
 
 1. Open **Account Settings** from the user account menu in the sidebar footer (click your name or profile icon, then **Settings** or **Profile**).
-2. Review password-reset and account-recovery policy text.
-3. If you are a **tenant owner**, update tenant policy and save.
-4. Confirm support contact display; fix publishing in Control Panel **Email Settings** if incorrect.
+2. For light/dark appearance, use the account menu **Light mode** / **Dark mode** toggles ([Accessibility](gen3/accessibility))—organization defaults come from Control Panel tenant appearance.
+3. Review password-reset and account-recovery policy text.
+4. If you are a **tenant owner**, update tenant policy and save.
+5. Confirm support contact display; fix publishing in Control Panel **Email Settings** if incorrect.
 
 ## Why this matters
 
@@ -61,6 +62,8 @@ Password reset and account recovery continue through the tenant sign-in experien
 
 ## Related pages
 
+- [Accessibility](gen3/accessibility)
+- [Chat Window Preferences](gen3/chat/preferences)
 - [Support](gen3/getting-support)
 - [Users](gen3/users)
 - [Tenant Administration](gen3/tenant-admin)

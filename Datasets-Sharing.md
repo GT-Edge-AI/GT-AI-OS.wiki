@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/datasets/managing](gen3/datasets/managing).
+
 # Sharing Datasets
 
 This guide explains how to share datasets with team members, across your organization, and how to export/import datasets.

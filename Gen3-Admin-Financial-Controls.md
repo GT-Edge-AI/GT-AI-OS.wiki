@@ -3,7 +3,7 @@
 ## Start Here
 
 1. Open **Financial Controls**.
-2. Review base infrastructure fee fields separately from usage pricing.
+2. Review **Infra Credits** posture separately from **Base fees** and variable usage pricing.
 3. Update model pricing tables when [Models](gen3-admin/models) catalog changes.
 4. Lock or document explanatory notes before saving billing changes.
 
@@ -13,7 +13,7 @@ Financial controls affect chargeback and budgets—separate base fees from varia
 
 ## Details
 
-`Financial Controls` is the active Gen 3 billing-policy workspace. It combines billing enablement, budget posture, model pricing, storage pricing, and allocation management on one Control Panel route.
+`Financial Controls` is the active Gen 3 billing-policy workspace. It combines billing enablement, **Infra Credits** pool posture, **Base fees**, budget enforcement, model pricing, storage pricing, and allocation management on one Control Panel route.
 
 ## What the current page supports
 
@@ -21,10 +21,19 @@ The live page includes:
 
 - billing status review
 - billing enable/disable control
+- **Infra Credits** balance, warning/critical/hard-stop thresholds, and enforcement toggles
+- **Base fees** amount, interval, start date, lock posture, and backfill behavior
 - budget and enforcement policy
 - model-pricing configuration
 - storage-pricing configuration
 - allocation creation and review
+
+### Terminology
+
+| UI label | Meaning |
+| --- | --- |
+| **Infra Credits** | Deployment-wide infrastructure credit pool consumed by inference, storage, memory embeddings, and related meters |
+| **Base fees** | Recurring base infrastructure fee (shown as **Base fee** on individual ledger rows) charged against the Infra Credits balance |
 
 ## Major sections
 
@@ -34,7 +43,7 @@ Use this section to confirm whether billing is enabled and whether the deploymen
 
 ### Budget settings
 
-Use budget settings to define warning, critical, or hard-stop posture and the general enforcement model for the deployment's infrastructure-credit or budget behavior.
+Use budget settings to define warning, critical, or hard-stop posture and the general enforcement model for the deployment's **Infra Credits** balance. Tenant [Observability](gen3/observability) billing views use the same remaining-credit language.
 
 ### Model pricing
 
@@ -49,7 +58,7 @@ Deep-dive runbooks:
 
 Use storage-pricing controls when the deployment tracks retained content cost as part of billing posture.
 
-See [Storage pricing](gen3-admin/financial-controls/storage-pricing) for dataset/document GiB-month meters and tenant **Billing** verification.
+See [Storage pricing](gen3-admin/financial-controls/storage-pricing) for dataset/document GiB-month meters and [Tenant billing analytics](gen3-admin/financial-controls/tenant-billing-analytics) for owner-facing **Billing** verification.
 
 ### Allocations
 
@@ -72,14 +81,14 @@ Use allocations to divide or label spending posture in a more structured way tha
 
 - Change pricing soon after provider or model changes so analytics stay trustworthy.
 - Treat enforcement posture as an operational policy decision, not just a UI toggle.
-- Review tenant-facing billing analytics after major policy updates to confirm the outcome is understandable to tenant users.
+- Review [Tenant billing analytics](gen3-admin/financial-controls/tenant-billing-analytics) after major policy updates to confirm the outcome is understandable to tenant owners.
 
 ## Related pages
 
 - [Model Pricing](gen3-admin/financial-controls/model-pricing)
 - [Provider rate cards](gen3-admin/financial-controls/provider-rate-cards)
 - [Storage pricing](gen3-admin/financial-controls/storage-pricing)
+- [Tenant billing analytics](gen3-admin/financial-controls/tenant-billing-analytics)
 - [Models](gen3-admin/models)
-- [Observability](gen3/observability)
 - [GT Helper](gen3-admin/instructions-helper)
 - [License](gen3-admin/licenses)
