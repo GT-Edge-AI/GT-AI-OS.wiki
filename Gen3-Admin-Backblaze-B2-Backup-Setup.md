@@ -2,7 +2,7 @@
 
 Connect GT AI OS **portable backups** (`gt3-portable-backup-v1`) to a Backblaze B2 bucket.
 
-Keep **Backup & Restore → Object storage** open in the Control Panel while you work.
+Keep **Backup & Restore → Object storage** open in the Control Panel while you work. Configure bucket connection and credentials entirely in the Control Panel — no command-line tools or repo scripts.
 
 ---
 
@@ -10,7 +10,7 @@ Keep **Backup & Restore → Object storage** open in the Control Panel while you
 
 1. Create a B2 bucket and note its **name** and **region**.
 2. Create a B2 **Application Key** (read/write on that bucket only).
-3. On **Object storage**: provider **Backblaze B2** → fill connection fields → **Save credentials to cluster** → enable **Backups** → **Save Object Storage**.
+3. On **Object storage**: provider **Backblaze B2** → fill connection fields → paste keys → **Save credentials to cluster** → enable **Backups** → **Save Object Storage**.
 4. On the **Backup** tab: **Test bucket** (leave **Endpoint CA secret** empty).
 
 ---
@@ -21,11 +21,11 @@ Keep **Backup & Restore → Object storage** open in the Control Panel while you
 | --- | --- |
 | B2 bucket name | `my-gt3-backups` (exact name from Backblaze) |
 | B2 region | `us-west-004` (in the S3 endpoint URL) |
-| Path prefix | `gt-ai-os-dev` (often your Kubernetes namespace; no `/` at start or end) |
+| Path prefix | `production` (logical folder for this deployment; no `/` at start or end) |
 
 ---
 
-## Part 1 — Create a B2 bucket
+## Part 1 — Create a B2 bucket (Backblaze console)
 
 1. Sign in to [Backblaze B2 Cloud Storage](https://secure.backblaze.com/b2_buckets.htm).
 2. Click **Create a Bucket**.
@@ -36,7 +36,7 @@ Keep **Backup & Restore → Object storage** open in the Control Panel while you
 
 ---
 
-## Part 2 — Create an Application Key
+## Part 2 — Create an Application Key (Backblaze console)
 
 1. In Backblaze, go to **App Keys** (Application Keys).
 2. Click **Add a New Application Key**.
@@ -71,15 +71,15 @@ Use the **exact labels** on the form:
 | **B2 S3 endpoint URL** | `https://s3.us-west-004.backblazeb2.com` | From Backblaze → your bucket → **S3 Endpoint**, or `https://s3.<region>.backblazeb2.com` |
 | **B2 bucket name** | your bucket name | Case-sensitive; not the bucket ID |
 | **B2 region** | `us-west-004` | Must match the region in the endpoint URL |
-| **Path prefix in bucket** | `gt-ai-os-dev` | Groups this deployment’s portable archives |
+| **Path prefix in bucket** | `production` | Groups this deployment’s portable archives |
 
-Leave **Credentials secret name** as `cnpg-backup-creds` unless your cluster uses another name.
+Leave **Advanced** fields at their defaults unless your installation guide says otherwise.
 
 ### Step 4 — Save B2 credentials to the cluster
 
 Paste **Application Key ID** and **Application Key secret** (or the combined key), then click **Save credentials to cluster**.
 
-GT AI OS stores them in Kubernetes Secret **`cnpg-backup-creds`** — not in Settings JSON.
+GT AI OS writes these into the cluster for backup jobs. They are not stored in Settings JSON.
 
 ### Step 5 — Enable usage and save
 
@@ -91,7 +91,7 @@ GT AI OS stores them in Kubernetes Secret **`cnpg-backup-creds`** — not in Set
 ## Part 4 — Test on the Backup tab
 
 1. Open the **Backup** tab (link at the bottom of Object storage, or the **Backup** tab in the workspace).
-2. Leave **Endpoint CA secret** **empty** — B2 uses public TLS. Do not reuse a MinIO CA.
+2. Leave **Endpoint CA secret** **empty** — B2 uses public TLS.
 3. Click **Test bucket** — should report success.
 
 **Optional:** Click **Run backup now**, then confirm a new row in the portable S3 catalog and objects under `{pathPrefix}/portable/` in B2.
@@ -103,10 +103,10 @@ GT AI OS stores them in Kubernetes Secret **`cnpg-backup-creds`** — not in Set
 | Problem | What to check |
 | --- | --- |
 | Access denied (403) | Application key is **Read and Write** on the **correct bucket** only |
-| Wrong endpoint | **B2 S3 endpoint URL** must match Backblaze’s S3 Endpoint for that bucket |
-| Region mismatch | **B2 region** must match the region in the endpoint URL |
-| Credentials not saved | Run **Save credentials to cluster** before **Save Object Storage** |
-| Local RKE2 dev cluster | From `gt-ai-os/` run `./scripts/ensure-local-rke2-external-s3-backup-bridge.sh` so pods can reach public B2 |
+| Wrong endpoint | **B2 S3 endpoint URL** matches Backblaze’s S3 Endpoint for that bucket |
+| Region mismatch | **B2 region** matches the region in the endpoint URL |
+| Credentials not saved | **Save credentials to cluster** completed before **Save Object Storage** |
+| Timeout | Cluster pods can reach the B2 S3 endpoint (network/firewall/DNS from the GT AI OS host) |
 
 ---
 

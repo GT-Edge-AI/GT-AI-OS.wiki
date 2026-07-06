@@ -64,7 +64,7 @@ Upload a portable tar from your workstation **or** pick a catalog row for S3 fet
 
 ### Object storage tab
 
-Configure provider, endpoint, bucket, path prefix, secret references, and **Backups** / **Cold tier** toggles without leaving Backup & Restore.
+Configure provider, endpoint, bucket, path prefix, credentials, and **Backups** without leaving Backup & Restore.
 
 ## Recommended workflow
 

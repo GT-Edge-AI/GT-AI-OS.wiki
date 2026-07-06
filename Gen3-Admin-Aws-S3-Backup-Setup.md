@@ -2,7 +2,7 @@
 
 Connect GT AI OS **portable backups** (`gt3-portable-backup-v1`) to **Amazon S3**.
 
-Use a **dedicated bucket** used only for GT backups. Keep **Backup & Restore → Object storage** open while you work.
+Use a **dedicated bucket** used only for GT backups. Keep **Backup & Restore → Object storage** open while you work. Configure bucket connection and credentials entirely in the Control Panel — no command-line tools or repo scripts.
 
 ---
 
@@ -10,7 +10,7 @@ Use a **dedicated bucket** used only for GT backups. Keep **Backup & Restore →
 
 1. Create an S3 bucket in your chosen **AWS region**.
 2. Create an IAM **policy** scoped to that bucket only, attach it to an IAM **user**, create **access keys**.
-3. On **Object storage**: provider **Amazon S3** → fill fields → **Save credentials to cluster** → enable **Backups** → **Save Object Storage**.
+3. On **Object storage**: provider **Amazon S3** → fill connection fields → paste keys → **Save credentials to cluster** → enable **Backups** → **Save Object Storage**.
 4. On the **Backup** tab: **Test bucket** (leave **Endpoint CA secret** empty on commercial AWS).
 
 ---
@@ -21,11 +21,11 @@ Use a **dedicated bucket** used only for GT backups. Keep **Backup & Restore →
 | --- | --- |
 | S3 bucket name | `gt3-backup-prod` |
 | AWS region | `us-east-1` (must match the bucket) |
-| Path prefix | `gt-ai-os-dev` (often your Kubernetes namespace; no `/` at start or end) |
+| Path prefix | `production` (logical folder for this deployment; no `/` at start or end) |
 
 ---
 
-## Part 1 — Create the S3 bucket
+## Part 1 — Create the S3 bucket (AWS console)
 
 1. AWS console → **S3** → **Create bucket**.
 2. Enter **Bucket name** and **AWS Region**.
@@ -51,7 +51,7 @@ This allows Test bucket probes and portable archives anywhere under the bucket (
 
 ---
 
-## Part 3 — IAM user and access keys
+## Part 3 — IAM user and access keys (AWS console)
 
 1. **IAM** → **Users** → **Create user** → user name e.g. `gt3-backup` → **Next**.
 2. **Attach policies directly** → select **GT3-backup-one-bucket** → **Next** → **Create user**.
@@ -76,16 +76,18 @@ Select **Amazon S3**.
 | --- | --- | --- |
 | **S3 endpoint URL (optional for AWS)** | *(leave empty)* | Commercial AWS — leave blank for virtual-hosted S3 |
 | **S3 bucket name** | `gt3-backup-prod` | Case-sensitive |
-| **AWS region** | `us-east-1` | Must match bucket region; stored as `AWS_REGION` in the Secret |
-| **Path prefix in bucket** | `gt-ai-os-dev` | Portable files go under `{pathPrefix}/portable/` |
+| **AWS region** | `us-east-1` | Must match bucket region |
+| **Path prefix in bucket** | `production` | Portable files go under `{pathPrefix}/portable/` |
 
 **GovCloud:** set endpoint e.g. `https://s3.us-gov-west-1.amazonaws.com` and the matching **AWS region**; use GovCloud IAM credentials.
 
-Leave **Credentials secret name** as `cnpg-backup-creds` unless your cluster uses another name.
+Leave **Advanced** fields at their defaults unless your installation guide says otherwise.
 
 ### Step 4 — Save AWS IAM credentials to the cluster
 
-Paste **Access key ID** and **Secret access key** → **Save credentials to cluster**.
+Paste **Access key ID** and **Secret access key** from IAM → **Save credentials to cluster**.
+
+GT AI OS writes these into the cluster for backup jobs. They are not stored in Settings JSON.
 
 ### Step 5 — Enable usage and save
 
@@ -108,21 +110,9 @@ Paste **Access key ID** and **Secret access key** → **Save credentials to clus
 
 | Problem | What to check |
 | --- | --- |
-| Wrong region | **AWS region** in Control Panel = bucket region |
-| Access denied | IAM policy attached to user; **Save credentials to cluster** completed |
-| Local RKE2 dev | From `gt-ai-os/`: `export GT_AI_OS_EXTERNAL_S3_BACKUP_BRIDGE_HOSTNAME=s3.<region>.amazonaws.com` then `./scripts/ensure-local-rke2-external-s3-backup-bridge.sh` |
-
-**Optional — load credentials from your laptop instead of the form:**
-
-```bash
-export GT_AI_OS_NAMESPACE=gt-ai-os-dev
-export GT_AI_OS_AWS_ACCESS_KEY_ID='AKIA…'
-export GT_AI_OS_AWS_SECRET_ACCESS_KEY='…'
-export GT_AI_OS_CONTROL_PANEL_BACKUP_REGION=us-east-1
-./scripts/bootstrap-aws-backup-credentials.sh
-```
-
-You still must **Save Object Storage** in the Control Panel with bucket, region, and path prefix.
+| Wrong region | **AWS region** in Control Panel matches the bucket region |
+| Access denied | IAM policy attached to the user; **Save credentials to cluster** completed before **Save Object Storage** |
+| Timeout | Cluster pods can reach `s3.<region>.amazonaws.com` (network/firewall/DNS from the GT AI OS host) |
 
 ---
 
