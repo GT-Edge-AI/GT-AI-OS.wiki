@@ -95,7 +95,9 @@ Legacy deep links `?tab=portable` and `?tab=cnpg-restore` redirect to **Backup**
 
 ## Object storage tab
 
-Configure an operator-provided S3-compatible bucket for portable backup upload, catalog listing, and S3-based restore.
+Configure an operator-provided S3-compatible bucket for portable backup upload, catalog listing, and S3-based restore. All settings on this tab are saved when you click **Save Object Storage** (connection fields and **Backups** toggle). Credentials are saved separately with **Save credentials to cluster**.
+
+**Access:** Super Admins and environment admins can edit object storage settings. Other roles see a read-only notice.
 
 ### Verified providers
 
@@ -105,139 +107,262 @@ Configure an operator-provided S3-compatible bucket for portable backup upload, 
 | Amazon S3 | [Amazon S3 Portable Backup Setup](gen3-admin/aws-s3-backup-setup) |
 | MinIO | [Local MinIO Portable Backup Setup](gen3-admin/local-minio-backup-setup) |
 
-If your deployment uses a legacy provider label not in this list, select one of the verified providers above and follow its setup checklist before running backups.
+If your deployment uses a legacy provider label not in this list, a callout appears naming that provider as **(not verified)**. Select Backblaze B2, Amazon S3, or MinIO and follow the setup checklist before running backups.
 
-### Five-step setup flow
+### Step 1 — Choose provider
 
-1. **Step 1 — Choose provider** — Select Backblaze B2, Amazon S3, or MinIO.
-2. **Step 2 — Connection settings** — Enter endpoint (when required), bucket name, region, and path prefix.
-3. **Step 4 — Save credentials to the cluster** — Paste provider access keys and click **Save credentials to cluster**. Keys are stored in the cluster for backup jobs, not in Settings JSON.
-4. **Step 5 — Enable usage and save** — Check **Backups**, then click **Save Object Storage**.
-5. On the **Backup** tab, click **Test bucket** to verify connectivity.
+| Field | What it does |
+| --- | --- |
+| **Provider dropdown** | Selects which S3-compatible API GT AI OS uses for backup jobs. Changing provider applies provider-specific defaults (endpoint style, region key names). |
+| **Intro text below dropdown** | Short summary of what to create in the provider console before filling connection fields. |
+| **View instructions link** | Opens the provider setup runbook in Instructions (B2, AWS, or MinIO). |
 
-For private MinIO TLS, set **Endpoint CA secret** on the Backup tab (Advanced backup settings) before testing — see the MinIO setup runbook. Leave **Endpoint CA secret** empty for public Backblaze B2 and commercial Amazon S3.
+### Step 2 — Connection settings (field reference)
+
+Connection fields change labels and hints based on the selected provider.
+
+#### Backblaze B2
+
+| Field | Label in UI | What to enter | What it controls |
+| --- | --- | --- | --- |
+| Endpoint | **B2 S3 endpoint URL** | `https://s3.<region>.backblazeb2.com` (example: `https://s3.us-west-004.backblazeb2.com`) | S3 API base URL for backup upload, catalog list, and restore fetch. Copy from Backblaze → Buckets → your bucket → **S3 Endpoint**. Must match the region field. When you change the endpoint, the Control Panel may auto-fill **B2 region** from the hostname. |
+| Bucket | **B2 bucket name** | Exact bucket name from Backblaze (case-sensitive) | Target bucket for portable archives under `{pathPrefix}/portable/`. Not the bucket ID. |
+| Region | **B2 region** | Region segment from the endpoint (example: `us-west-004`) | Sent with credential save and used for SigV4 signing. Must match the region embedded in the endpoint URL. |
+| Path prefix | **Path prefix in bucket** | Logical folder name (example: `production`) — no leading or trailing `/` | Groups this deployment’s archives. Portable tars land at `{pathPrefix}/portable/{backupSetId}/…`. Test bucket writes a probe file under `{pathPrefix}/gt-ai-os-preflight-….txt`. |
+
+#### Amazon S3
+
+| Field | Label in UI | What to enter | What it controls |
+| --- | --- | --- | --- |
+| Endpoint | **S3 endpoint URL (optional for AWS)** | Leave **empty** on commercial AWS, or `https://s3.<region>.amazonaws.com` for GovCloud/custom endpoints | Empty uses standard AWS virtual-hosted bucket signing. Required for AWS GovCloud partitions. |
+| Bucket | **S3 bucket name** | Exact bucket name (case-sensitive) | Dedicated bucket for GT portable backups. |
+| Region | **AWS region** | Must match bucket region (example: `us-east-1`) | Required. Used for signing and credential storage. Defaults to `us-east-1` when empty on first AWS selection. |
+| Path prefix | **Path prefix in bucket** | Logical folder (example: `production`) | Portable files go under `{pathPrefix}/portable/`. |
+
+#### MinIO
+
+| Field | Label in UI | What to enter | What it controls |
+| --- | --- | --- | --- |
+| Endpoint | **MinIO S3 API URL** | `https://host:9000` (API port, not console `9001`) | Must be reachable from **Control Panel pods inside the cluster**, not only from your browser. |
+| Bucket | **MinIO bucket name** | Bucket with read/write for your access key | Target bucket for portable archives. |
+| Region | **Signing region (informational)** | Usually `us-east-1` | MinIO SigV4 signing label; often left at default. |
+| Path prefix | **Path prefix in bucket** | Logical folder for this deployment | Same layout as B2/AWS under `{pathPrefix}/portable/`. |
+
+### Advanced (optional) — object storage
+
+Expand **Advanced (optional)** on the Object storage tab for cluster secret wiring. Leave all defaults unless your installation guide says otherwise.
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| **Credentials secret name** | `cnpg-backup-creds` | Kubernetes Secret name where **Save credentials to cluster** writes access keys. Must not contain `/`. GT AI OS backup jobs read credentials from this secret — they are never stored in Settings JSON. |
+| **Session token secret key** | `ACCESS_SESSION_TOKEN` (placeholder) | Key name inside the credentials secret for temporary STS-style session tokens. Leave empty for Backblaze B2 and MinIO static access keys. Only use when your provider supplies short-lived session credentials. |
+| **Region key inside the Secret** | `B2_REGION` (B2), `AWS_REGION` (AWS/MinIO) | Which key in the credentials secret holds the region string written when you save credentials. Advanced operators only. |
+
+### Step 4 — Save credentials to the cluster
+
+Credentials are **not** saved by **Save Object Storage**. Use **Save credentials to cluster** after entering keys below.
+
+#### Backblaze B2 credential fields
+
+| Field | What to enter |
+| --- | --- |
+| **Application Key ID** | Backblaze key ID from Application Keys (starts with `003…`). |
+| **Application Key secret** | Full application key secret (often `K005…`; may include `/`). Password field — not the key ID. |
+| **Or paste combined Application Key (optional)** | When Backblaze shows key ID and secret together as one string (`003…/secret` or `003…:secret`). Slashes in the secret are allowed. Use this **or** the two fields above. |
+
+You must provide either (Key ID + secret), (Key ID + combined field), or (combined field alone). After save, the form clears for security.
+
+#### Amazon S3 credential fields
+
+| Field | What to enter |
+| --- | --- |
+| **Access key ID** | IAM access key ID (often starts with `AKIA`). |
+| **Secret access key** | IAM secret access key paired with the access key above. Both required. |
+
+#### MinIO credential fields
+
+| Field | What to enter |
+| --- | --- |
+| **Access key ID** | MinIO access key (`MINIO_ROOT_USER` or service account key). |
+| **Secret access key** | MinIO secret key paired with the access key above. Both required. |
+
+**Save credentials to cluster** writes keys into the cluster secret named in **Credentials secret name**. Success shows **Backup credentials saved.**
+
+### Step 5 — Enable usage and save
+
+| Field / action | What it does |
+| --- | --- |
+| **Backups** checkbox | When checked, this bucket is used for scheduled portable backups, **Run backup now** uploads, and S3 catalog listing/restore. When unchecked, connection settings are saved but backup jobs do not upload to S3. |
+| **Save Object Storage** | Persists provider, endpoint, bucket, region, path prefix, advanced secret names, and **Backups** toggle to Control Panel settings. Does **not** save credential values — use Step 4 for keys. After save, open the **Backup** tab and run **Test bucket**. |
+
+For MinIO with private TLS, set **Endpoint CA secret** on the Backup tab before **Test bucket** (see MinIO setup runbook). Leave **Endpoint CA secret** empty for public Backblaze B2 and commercial Amazon S3.
 
 ## Backup tab
 
-The Backup tab has three sections: scheduled automation, workstation download, and the S3 catalog.
+The Backup tab has three cards: **Scheduled backups**, **Portable backup download**, and **Backup catalog**.
 
-### Scheduled portable backups
+**Access:** Schedule settings are editable by Super Admins and environment admins. **Download portable backup**, catalog download, and restore actions require **Super Admin**.
 
-When **Enable scheduled portable backups (admin + tenant)** is checked, the Control Panel runs scheduled portable exports on the cron schedule you configure (UTC).
+### Scheduled backups — status badges
 
-| Control | Purpose |
+Badges appear above the schedule form after settings reconcile or bucket checks run.
+
+| Badge | Meaning |
 | --- | --- |
-| **Portable backup schedule** | Preset (Daily, Weekly, Hourly, etc.) or custom six-field cron |
-| **Hour / Minute / Weekday (UTC)** | Visible when using preset schedules |
-| **Keep backups for** | Retention period (quick buttons: 30d, 90d, 365d) |
-| **Run first backup immediately when enabled** | Triggers an export as soon as automation is saved |
-| **Suspend schedule (keep settings)** | Pauses scheduled runs without losing configuration |
+| **Reconcile ok** | Backup automation settings were applied successfully in the cluster. |
+| **Reconcile error** | Settings could not be reconciled — expand **Advanced backup settings** for preflight error text; fix schedule or bucket configuration and **Save** again. |
+| **Not reconciled yet** | Automation has not been saved or reconciled since last change. |
+| **Bucket ok** | Last **Test bucket** (preflight) succeeded — credentials, endpoint, and S3 probes passed. |
+| **Bucket failed** | Last preflight failed — check object storage settings and credentials before scheduled or on-demand backups. |
 
-Status badges show reconcile state, bucket preflight result, last run timestamp, and error text when present.
+If **Endpoint CA secret** is set while using Backblaze B2, a red alert appears: **Clear Endpoint CA secret under Advanced — it breaks public cloud buckets.**
 
-#### Advanced backup settings
+### Scheduled backups — schedule fields
 
-Expand **Advanced backup settings** for:
-
-| Field | When to use |
+| Field | What it does |
 | --- | --- |
-| **Portable backup cron schedule (six fields)** | Override the preset with a custom UTC cron expression |
-| **Endpoint CA secret (private S3 only)** | Name of a cluster TLS CA secret for private MinIO endpoints. **Leave empty** for Backblaze B2 and commercial AWS — setting this incorrectly breaks public cloud buckets. |
+| **Enable scheduled portable backups (admin + tenant)** | Master switch. When on, the Control Panel runs portable exports on the cron schedule below. Always backs up **both** admin and tenant databases together — there is no per-database toggle in the UI. When off, the schedule is retained but no automatic exports run (unless you use **Run backup now**). |
+| **Portable backup schedule** | Preset dropdown for common cadences. Changing preset rebuilds the six-field UTC cron. Options shown: **Daily**, **Weekly**, **Every 4 hours**, **Every 8 hours**, **Every 12 hours**. (Additional presets such as Hourly exist in the cron interpreter but are not in the simplified dropdown — use **Advanced backup settings** raw cron for those.) |
+| **Hour (UTC)** | Shown for **Daily** and **Weekly** presets. Hour of day (0–23) when the backup runs. All times are **UTC**, not local timezone. |
+| **Minute (UTC)** | Shown for **Daily** and **Weekly** presets. Minute (0–59) within the chosen hour. |
+| **Weekday** | Shown for **Weekly** preset only. Day of week (Sunday–Saturday) when the weekly backup runs. |
+| **Schedule summary line** | Human-readable description below the controls (example: `Daily at 02:00 UTC`, `Every 4 hours from midnight UTC (:00)`). Updates as you change presets or wall-clock fields. If the raw cron does not match a preset, shows **Advanced: …** or **Custom schedule (verify six-field cron)**. |
+| **Keep backups for** | Retention policy string for backups stored in object storage (Barman-style duration, example `30d`, `90d`, `365d`). Quick buttons **30d**, **90d**, **365d** fill the text field; you can type any supported retention string manually. Controls how long old portable objects remain in the bucket before expiration logic applies. |
+| **Save** | Writes schedule, retention, enable flag, and advanced options to settings and triggers reconcile. Disabled if the six-field cron is invalid. |
+| **Run backup now** | Starts an immediate portable export job (same tar as scheduled backup). Uploads to S3 when object storage is configured and **Backups** is enabled. Disabled while scheduled backups are disabled or a run is already in progress. Shows job ID and backup set ID in the success notice when returned. |
+| **Test bucket** | Runs S3 preflight without creating a backup: verifies credentials secret, endpoint reachability, PutObject, List, and Get against `{pathPrefix}/`. Use after first object storage setup or credential rotation. Updates **Bucket ok/failed** badge. |
+
+**Export job phases** (for **Run backup now** and scheduled runs): `preflight` → `dump-admin` → `dump-tenant` → `archive` → `completed`.
 
 Scheduled backups do **not** reconcile legacy CNPG Barman `ScheduledBackup` resources. Upgrading from older releases removes those on save.
 
-### Backup actions
+#### Portable backup schedule presets (reference)
 
-| Action | Purpose |
+| Preset | Cron behavior (UTC) |
 | --- | --- |
-| **Save** | Persists schedule, retention, and advanced settings |
-| **Run backup now** | Enqueues a portable export immediately (uploads to S3 when object storage is configured) |
-| **Test bucket** | Verifies object-storage credentials and S3 reachability (PutObject, List, Get probes) |
+| Daily | Once per day at chosen hour:minute |
+| Weekly | Once per week on chosen weekday at hour:minute |
+| Every 12 hours | Runs at 00:00 and 12:00 UTC |
+| Every 8 hours | Three runs per day from midnight UTC |
+| Every 4 hours | Six runs per day from midnight UTC |
 
-Export job progress phases: preflight → dump admin database → dump tenant database → archive → completed.
+### Advanced backup settings — field reference
 
-### Portable backup download
+Expand **Advanced backup settings** on the Scheduled backups card. These fields are saved with **Save** on the main form (not a separate button).
 
-**Download portable backup** creates a portable archive and downloads it to your workstation. This download does **not** upload to object storage.
-
-- Filenames include the namespace name, GT AI OS version, and UTC datetime.
-- License entitlements and API key secrets are **not** included in the archive.
-- GT API key setup metadata is included when present, but bearer tokens must be rotated after restore.
-
-Super Admin only.
-
-### Backup catalog
-
-**Backup catalog** lists portable archives already stored in your configured bucket.
-
-| Action | Purpose |
+| Field | What it does |
 | --- | --- |
-| **Refresh catalog** | Re-fetch the object list from S3 |
-| **Download portable backup archive** | Download a catalog row to your workstation |
+| **Portable backup cron schedule (six fields)** | Raw cron expression: `second minute hour day-of-month month day-of-week` (seconds first). Example daily at 02:30 UTC: `0 30 2 * * *`. Invalid cron disables **Save**. Use when presets do not match your required cadence (for example hourly or every 2/6 hours). |
+| **Endpoint CA secret (private S3 only)** | Name of a Kubernetes TLS CA secret mounted for private MinIO (or other private S3) certificate trust. **Leave empty** for Backblaze B2 and commercial Amazon S3 — a non-empty value here breaks public cloud bucket connectivity. Set on Backup tab, save with **Save**, then **Test bucket**. |
+| **Run first backup immediately when enabled** | When checked, turning on scheduled backups or saving with automation enabled triggers an export right away instead of waiting for the next cron slot. |
+| **Suspend schedule (keep settings)** | Pauses scheduled runs while keeping cron, retention, and enable checkbox state. Use during maintenance without losing configuration. **Run backup now** may still be available depending on enable state. |
+| **Preflight error text** | When bucket preflight fails, error detail appears at the bottom of Advanced settings. |
 
-Each row shows platform version, timestamp, and size. Legacy Barman `base/` prefix rows may appear as informational entries only — they are **not** restorable through the Control Panel Restore tab.
+### Portable backup download — field reference
+
+| Element | What it does |
+| --- | --- |
+| Section description | Explains that this path creates a workstation copy only — no S3 upload. Same archive format as scheduled/on-demand backups. Filename example: `gt3-portable-backup-{namespace}-{version}-{datetime}.tar.gz`. |
+| **Download portable backup** | Starts an export job (`preflight` → dumps → `archive` → `completed`). Super Admin only. Disabled while another portable job is active. |
+| **Export job** panel | Shows job status badge, current **Phase** (`preflight`, `dump-admin`, `dump-tenant`, `archive`, `completed`, or `failed`), optional progress message and percent, archive size when known, job ID, and start/complete timestamps. Polls automatically until complete or failed. |
+| **Download portable backup archive** link | Appears when export status is `completed` and download is ready. Browser download of the tar. Shows filename beside the link when available. |
+
+License entitlements and API key secrets are **not** included. GT API key metadata may be included when present; rotate bearer tokens after restore.
+
+### Backup catalog — field reference
+
+| Element | What it does |
+| --- | --- |
+| **Refresh catalog** | Re-lists portable archives from object storage under your configured prefix. Shows **Catalog fetched** timestamp and archive count. |
+| **Platform version** column | GT AI OS version from archive metadata (`aiOsVersion`). Also shows **backup set ID** (`backupSetId`) when present and the archive filename. |
+| **When** column | Timestamp of the backup (from catalog metadata). |
+| **Size** column | Compressed tar size in human-readable units. |
+| **Download portable backup archive** (per row) | Super Admin download of that S3 object — same bytes as provider console download. |
+| Empty state | **No portable backup archives found…** — enable backups, run **Run backup now**, then refresh. |
+| Legacy rows | Old Barman `base/` prefix entries may appear for information only — **not** restorable via Restore tab. |
+
+Filename pattern: `gt3-portable-backup-{namespace}-{gt-ai-os-version}-{datetime}.tar.gz`
 
 ## Restore tab
 
-The Restore tab is a two-column workspace: upload and S3 catalog on the left, validation and apply on the right.
+Two-column layout: **Portable backup upload** and **Restore from object storage** on the left; **Restore validation** (sticky) on the right. **Restore progress** appears below after apply starts.
 
-### Before you apply — prerequisites
+**Access:** Super Admin only for upload, validate, S3 restore, and apply.
 
-For **cross-deployment restore** (restoring onto a different deployment or namespace than the backup source), the Control Panel shows a **Before you apply — new instance prerequisites** checklist:
+### Portable backup upload — field reference
 
-- Deploy the target instance at the **same or newer** GT AI OS version than the backup source.
-- Confirm admin and tenant database clusters report healthy before starting restore.
-- Apply a valid license for this deployment before restore (or plan to apply immediately after).
-- Sign in as a Super Admin on the target Control Panel before starting restore.
-
-For **same-deployment restore**, a shorter pre-apply checklist covers post-restore re-configuration expectations.
-
-### Workstation upload (Path A)
-
-1. Under **Portable backup upload**, select a `.tar.gz` archive from your workstation.
-2. Click **Validate portable backup**.
-3. Review results in the **Restore validation** panel on the right.
-
-Use archives downloaded from another GT3 instance, from the Backup tab catalog, or from your S3 provider console.
-
-### Restore from object storage (Path B)
-
-1. Under **Restore from object storage**, click **Refresh catalog** if needed.
-2. Select a row and click **Restore from S3**.
-3. The server fetches and validates the archive without a browser upload.
-
-Requires object storage configured on this deployment with access to the source bucket.
-
-### Restore validation panel
-
-After validation, the right column shows:
-
-| Section | What it tells you |
+| Field / action | What it does |
 | --- | --- |
-| **Manifest preview** | Backup format, source deployment ID, archive size, database dump presence |
-| **Restored from backup** | Application data that will be replaced (users, agents, conversations, datasets, models, etc.) |
-| **Kept on this deployment** | License/seat rows and existing Control Panel provider API keys preserved on the target |
-| **Not restored** | Secrets never in the archive (provider API keys, GT API bearer tokens) |
-| **After restore** | Actions you must take post-restore (re-enter keys, rotate GT API tokens) |
-| **Compatibility warnings** | Non-blocking notices (version mismatch, cross-deployment identity, missing config sidecar, CP_DATA_KEY mismatch) |
-| **Restore blocked** | Hard errors that prevent apply (for example backup migration version newer than target) |
+| **Portable backup archive (.tar.gz)** | File picker accepting `.tar.gz`, `.tgz`, and gzip MIME types. Maximum upload size approximately **2 GiB** — use S3 restore for larger archives. Selecting a new file clears any prior validation results. |
+| **Validate portable backup** | Uploads the file to the Control Panel for preflight: manifest parse, checksum verification, excluded-table policy, compatibility vs target version and deployment identity. Does **not** modify databases. Results appear in **Restore validation** on the right. Disabled until a file is selected or while validating. |
 
-Restore is blocked until all compatibility **errors** are resolved. **Warnings** do not block apply but require operator attention afterward.
+### Restore from object storage — field reference
 
-### Destructive confirmation and apply
+Same catalog table as Backup tab with an additional per-row action:
 
-Before **Start restore**:
+| Field / action | What it does |
+| --- | --- |
+| **Refresh catalog** | Same as Backup tab — lists `{pathPrefix}/portable/` objects. |
+| **Restore from S3** (per row) | Server-side fetch and preflight of that object key — no browser upload. Shows **Validating…** while running. Requires object storage configured with access to the bucket containing the archive. |
 
-1. Read the warning: restore replaces application data in the live admin and tenant databases. Expect Control Panel and tenant downtime. License entitlements and provider API keys already on this deployment are not overwritten.
-2. Check **I understand restore replaces application data on this instance and may interrupt access until databases are healthy again.**
-3. Type **`PORTABLE RESTORE`** exactly in the confirmation field.
-4. Click **Start restore**.
+### Restore validation panel — field reference
 
-Apply progress phases: scale down workloads → restore admin database → post-restore admin reconcile → restore tenant database → post-restore tenant reconcile → post-restore finalization → scale up workloads → run migrations → completed.
+Title is **Restore validation** for workstation upload or **S3 restore validation** after S3 fetch.
 
-When restore completes, Control Panel and tenant workloads may restart. **Sign in again** — all sessions are cleared automatically.
+#### Idle state
 
-Super Admin only.
+Before validation: *Validate a portable backup upload or select an archive from object storage. Results appear here before you start restore.*
+
+#### Manifest preview (after successful preflight)
+
+| Line / section | Meaning |
+| --- | --- |
+| **Backup:** timestamp · AI OS version · namespace | When and where the archive was created. **Unexpected format** badge if not `gt3-portable-backup-v1`. |
+| **Restoring onto:** | Target deployment GT AI OS version. |
+| **Source deployment ID:** | UUID from backup manifest (`sourceDeploymentUUID`) — compare to target for license and cross-deployment detection. |
+| **Archive size (uncompressed):** | Sum of dump and sidecar sizes before compression. |
+| **Database dumps:** | Lists `gt3_admin.dump` and/or `gt3_tenant.dump` with uncompressed sizes. |
+| **Restored from backup** | Bullet list of application data that will replace live DB contents (users, agents, conversations, datasets, models; plus config sidecars when present). |
+| **Kept on this deployment** | License/seats and existing Control Panel provider API keys on target are preserved. |
+| **Not restored** | Secrets never in archive (provider API keys, GT API bearer tokens, cluster secrets). |
+| **After restore** | Required operator follow-ups (re-enter keys, rotate GT API, SSO URLs). |
+
+#### Compatibility warnings and errors
+
+| Section | Behavior |
+| --- | --- |
+| **Compatibility warnings** | Non-blocking notices: version mismatch, cross-deployment namespace/UUID, missing config sidecar, Postgres major difference, likely encryption key mismatch. Review before apply; restore can proceed. |
+| **Restore blocked** | Hard **errors** — apply disabled until resolved. Common block: backup database migration version newer than target (upgrade target GT AI OS first). |
+
+#### Before you apply checklist
+
+Shown inside validation panel before destructive confirm:
+
+| Mode | Heading | Content |
+| --- | --- | --- |
+| Cross-deployment | **Before you apply — new instance prerequisites** | Target version ≥ source; DB clusters healthy; valid license plan; Super Admin signed in. |
+| Same deployment | **Before you apply — post-restore re-configuration** | Expectations for secrets, keys, and SSO after restore. |
+
+#### Destructive restore confirmation
+
+| Field / action | What it does |
+| --- | --- |
+| **Warning** text | Restore replaces live admin and tenant application data; downtime expected; target license and existing provider keys not overwritten. |
+| **I understand restore replaces application data…** checkbox | Required acknowledgment before apply. |
+| **Type `PORTABLE RESTORE` to confirm** | Must match exactly (case-sensitive). Prevents accidental apply. |
+| **Start restore** | Submits destructive apply using preflight `jobId`. Disabled when compatibility errors exist, checkbox unchecked, or confirmation phrase wrong. Consumes preflight job — failed apply requires new validation to retry. |
+
+### Restore progress — field reference
+
+Appears after **Start restore** succeeds.
+
+| Element | What it does |
+| --- | --- |
+| **Restore job** panel | Status badge (`scale-down`, `restore-admin`, `post-restore-admin`, `restore-tenant`, `post-restore-tenant`, `post-restore`, `scale-up`, `migrations`, `completed`, `failed`), phase message, optional percent, job ID, timestamps, error text on failure. |
+| **After restore — operator checklist** | Static checklist when status is `completed`. |
+| **Start post-restore setup** button | Shown for cross-deployment restores only — opens guided Post-Restore Setup (`/dashboard/post-restore-quickstart`). |
+
+When restore completes, **sign in again** — all Control Panel sessions are cleared automatically.
 
 ## What is restored, kept, and excluded
 
