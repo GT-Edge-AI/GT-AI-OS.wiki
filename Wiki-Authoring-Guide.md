@@ -86,6 +86,7 @@ Placeholder PNGs may ship in the repo until operators replace them with RKE2 cap
 | `gen3-admin/images/cp-quickstart-coach.png` | [QuickStart Setup Guide](gen3-admin/quickstart) |
 | `gen3-admin/images/cp-helper-settings.png` | [GT Helper Settings](gen3-admin/helper-settings) |
 | `gen3-admin/images/cp-contextual-memory.png` | [Contextual Memory](gen3-admin/contextual-memory) |
+| `gen3-admin/images/cp-broadcast-compose-html-mode.png` | [Email Settings](gen3-admin/email-settings) — Compose broadcast with **HTML** mode selected (v3.0.6-stable formatting workaround) |
 
 **Capture policy:** Re-capture all embeds in **light mode** except the accessibility theme pair (`accessibility-theme-light.png` / `accessibility-theme-dark.png`). Run `gt-ai-os/scripts/capture-wiki-screenshots.mjs` against the proof deployment; default output root is this repo’s `wiki/` directory.
 

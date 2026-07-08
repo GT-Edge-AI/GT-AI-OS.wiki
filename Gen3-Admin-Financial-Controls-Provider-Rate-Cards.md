@@ -88,7 +88,7 @@ When online reset marks a row **Unsupported**, the vendor doc still lists a pric
 
 | Situation | Recommended approach |
 | --- | --- |
-| Model routed through **OpenRouter** with public catalog entry | **Reset … to online defaults** (OpenRouter snapshot first) |
+| Model routed through **OpenRouter** with public catalog entry | **Reset … to online defaults** for fallback uptime-weighted average rates from OpenRouter endpoints; actual chat billing uses OpenRouter `usage.cost` at settlement |
 | Direct OpenAI / Anthropic / Groq / Bedrock with LiteLLM coverage | **Reset … to online defaults** (LiteLLM API + raw JSON fallback) |
 | Enterprise Azure deployment with private rates | Manual entry from your Azure rate card |
 | Local **Ollama** / on-prem GPU | Manual `$0.00` / `$0.00` unless you allocate internal chargeback |
@@ -106,7 +106,7 @@ Manual rows are preserved during background model sync until you run an online r
 ### Compound and multi-vendor models
 
 - **Groq Compound** (`groq/compound`): price underlying models in [Model Pricing](gen3-admin/financial-controls/model-pricing) or override in the compound section; see [Model Pricing](gen3-admin/financial-controls/model-pricing) compound discussion.
-- **OpenRouter** slugs (`openai/gpt-4o`): ensure provider type is OpenRouter so reset uses the OpenRouter catalog.
+- **OpenRouter** slugs (`openai/gpt-4o`): ensure provider type is OpenRouter so reset uses the OpenRouter endpoints API. Catalog sync imports the **uptime-weighted average** prompt/completion rates across healthy endpoints from `GET /api/v1/models/{author}/{slug}/endpoints`. That is a **fallback** for reservation estimates and settlement when `usage.cost` is absent; settled chat usage primarily tracks OpenRouter’s per-response `usage.cost`. See [Model Pricing — OpenRouter](gen3-admin/financial-controls/model-pricing#openrouter-catalog-fallback-vs-actual-billing).
 
 ### Best practices
 
