@@ -304,8 +304,8 @@
           ]
         },
         {
-          "slug": "gen3/gt-api/api-reference",
-          "title": "API Reference",
+          "slug": "gen3/gt-api/example-curl-commands",
+          "title": "Example API cURL Commands",
           "role": "all"
         }
       ]

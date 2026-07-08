@@ -7,7 +7,7 @@ This page is **deprecated**. Use the expanded **GT API** section in Instructions
 - [Overview](gen3/gt-api/overview) — base URL, auth, quickstart
 - [Compatibility Matrix](gen3/gt-api/compatibility-matrix) — per-client modes and key presets
 - [Client Runbooks](gen3/gt-api/client-runbooks) — vendor-specific setup (22 clients)
-- [API Reference](gen3/gt-api/api-reference) — routes including file upload polling (`GET /v1/files/{id}`)
+- [Example API cURL Commands](gen3/gt-api/example-curl-commands) — routes including file upload polling (`GET /v1/files/{id}`)
 
 Configure keys and published names in the tenant app at `/gt-api` (**API Keys**, **Published Endpoints**).
 
