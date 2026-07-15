@@ -96,6 +96,8 @@ In GT Chat, users override per conversation with the **brain** control when memo
 
 Agents may invoke memory search tools when scope and platform settings allow. Activity labels such as **Searching Contextual Memory** appear in the chat timeline during recall.
 
+**Text Chat LLM requirement:** Contextual Memory search is a managed tool path. The agent’s **Text Chat LLM** must have Control Panel **Tool use** enabled. Models without tool use can power basic text chat only—memory tool calls will fail. See [Building Agents — Text Chat LLM and Tool use](gen3/agents/building#text-chat-llm-and-tool-use) and [Models — Tool use](gen3-admin/models#tool-use-required-for-most-gt-agents).
+
 ### Prerequisites
 
 Before enabling Contextual Memory in production:
@@ -110,7 +112,7 @@ Before enabling Contextual Memory in production:
 | Symptom | What to check |
 | --- | --- |
 | Brain control missing in GT Chat | Platform layer disabled, embedding model unset, or agent **Enable Contextual Memory for this agent** is off |
-| Memory tools fail in agent chat | Agent default mode, per-conversation scope, and platform enablement |
+| Memory tools fail in agent chat | Agent default mode, per-conversation scope, platform enablement, **and** Text Chat LLM **Tool use** on Control Panel Models |
 | High failed job count | Recent failures table on this page or tenant **Contextual Memory** observability tab |
 | Stale recall after model change | Run **Force re-embed all** and monitor pipeline until succeeded counts stabilize |
 | Helper auto-inject too large | Lower **Auto-inject max runes** or disable auto-inject |

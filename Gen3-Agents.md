@@ -6,7 +6,7 @@
 2. Select **Add Favorites** from the quick view or sidebar.
 3. Add your desired agents or select all, then click **Save Selection**.
 4. Reorder favorites with **Custom** sort (drag tiles) or pick another sort mode; filters persist in the browser across visits.
-5. Switch to **Agent Configuration** when you need to edit instructions, models, or datasets.
+5. Switch to **Agent Configuration** when you need to edit instructions, the **Text Chat LLM**, or datasets. Agents that use datasets, web search, multimodal tools, or Contextual Memory need a Text Chat LLM with Control Panel **Tool use** enabled—see [Building Agents](gen3/agents/building#text-chat-llm-and-tool-use).
 6. Launch **GT Chat** from an agent card to validate behavior.
 
 ![Agents favorites and Add Favorites flow](gen3/images/agents-favorites.png)
@@ -26,9 +26,11 @@ Use `Agents` to:
 - keep a short list of favorite agents for fast launch into chat
 - browse the full agent catalog
 - create a new agent
-- edit existing instructions, model settings, and dataset attachments
+- edit existing instructions, **Text Chat LLM** settings, and dataset attachments
 - import or export agent definitions
 - launch work in [GT Chat](gen3/chat)
+
+For how **Tool use** on the Text Chat LLM interacts with RAG, web search, image tools, and Contextual Memory, see [Building Agents — Text Chat LLM and Tool use](gen3/agents/building#text-chat-llm-and-tool-use).
 
 ## The two active views
 

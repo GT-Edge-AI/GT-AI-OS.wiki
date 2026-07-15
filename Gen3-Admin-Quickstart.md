@@ -6,7 +6,7 @@
 2. When QuickStart is active, the **Setup guide** overlay coach opens automatically—it stays docked while you work on real operator pages (not a standalone stepper wizard).
 3. Use the sidebar **QuickStart** item (shows percent complete until finished) or **Open QuickStart** on the [Dashboard](gen3-admin/dashboard) when platform default models are incomplete.
 4. Follow each coach step: use **Back**, **Complete Setup Later** to pause, or the primary CTA to apply the baseline, navigate to the target page, or advance when probes detect completion.
-5. Finish required steps across [Models](gen3-admin/models), [Users](gen3-admin/users), [Email Settings](gen3-admin/email-settings), [GT Helper Settings](gen3-admin/helper-settings), and [Financial Controls](gen3-admin/financial-controls/model-pricing) before marking QuickStart complete.
+5. Finish required steps across [Models](gen3-admin/models), [Users](gen3-admin/users), [Email Settings](gen3-admin/email-settings), [GT Helper Settings](gen3-admin/helper-settings), and [Financial Controls](gen3-admin/financial-controls/model-pricing) before marking QuickStart complete. When enabling chat models tenants will use as agent **Text Chat LLM**s with datasets or Contextual Memory, confirm **Tool use** on **Models → Configured Models** (see [Models — Tool use](gen3-admin/models#tool-use-required-for-most-gt-agents)).
 
 ![Control Panel Setup guide overlay coach](gen3-admin/images/cp-quickstart-coach.png)
 

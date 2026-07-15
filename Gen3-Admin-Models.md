@@ -54,6 +54,32 @@ Use the configured models tab to:
 - discover models from an upstream provider and import selected entries
 - enable, disable, or delete registry entries
 - select rows on the current page, then use **Select all matching** to apply bulk actions across the filtered registry (not only the visible page)
+- set per-model **capabilities**, including **Tool use**, when editing a registry entry
+
+### Tool use (required for most GT Agents)
+
+On a configured chat model, the **Tool use** checkbox tells GT AI OS that the model can call managed tools (function/tool calling).
+
+**Enable Tool use** when the upstream model truly supports tools and tenants will use it as an agent **Text Chat LLM** for anything beyond plain text chat. GT Agents rely on tools for:
+
+- RAG / dataset search (`search_datasets`)
+- Image analysis (`analyze_image`)
+- Internet search (`web_search`)
+- Image generation (`generate_image`)
+- Contextual Memory search
+
+**Leave Tool use off** when the model cannot call tools (common for some small local LLMs). Tenants may still pick that model as the Text Chat LLM for tool-free agents, but they will only get basic text conversation—any tool the agent attempts will fail. Tenant agent configuration shows a warning with expandable detail (**Why Agents need tool use**) when a non–tool-use model is selected for an agent that needs tools.
+
+**Do not** confuse **Tool use** with **Web search**:
+
+| Capability | Meaning |
+| --- | --- |
+| **Tool use** | Chat LLM can orchestrate managed tools (datasets, memory, vision/image tools, `web_search`, and so on) |
+| **Web search** | Model row is suitable as a **web search backend** (for example `groq/compound`)—not as the agent Text Chat LLM |
+
+Web-search backends belong in **Default Models → Default web search** (and optional per-agent web search model overrides), not as the agent’s primary Text Chat LLM. See tenant [Building Agents — Text Chat LLM and Tool use](gen3/agents/building#text-chat-llm-and-tool-use).
+
+Tenant [Model Catalog](gen3/model-catalog) surfaces tool-use in the **Capabilities** column so operators and tenants can confirm posture before agent setup.
 
 ## Platform Multimodal Settings
 
@@ -100,6 +126,7 @@ The Control Panel still contains redirect shims for `providers` and `api-keys`, 
 - Validate provider connectivity before importing models.
 - Keep provider changes and default-model changes as separate operator decisions when possible.
 - Import only the models the deployment actually plans to use.
+- For chat models intended as agent **Text Chat LLM** baselines, enable **Tool use** only when the provider model supports tools—and verify tenant Model Catalog shows tools before coaching tenants to attach datasets or Contextual Memory.
 - Review [Financial Controls](gen3-admin/financial-controls) after major model-catalog changes so pricing stays aligned.
 - Use [Model Cards](gen3-admin/model-cards) for Groq and Gemini vendor specifications; use [Model Guides](gen3-admin/model-guides) for GT AI OS workflows such as Orpheus vocal directions in tenant **Read aloud**.
 
