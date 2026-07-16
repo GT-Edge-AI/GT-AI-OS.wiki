@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Google SSO Setup Runbook</title>
+  <style>
+@page {
+  size: Letter;
+  margin: 0.72in 0.75in 0.85in 0.75in;
+  @bottom-center {
+    content: counter(page);
+    font-size: 9pt;
+    color: #64748b;
+  }
+}
+
+:root {
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --surface: #f8fafc;
+  --accent: #0f766e;
+  --accent-soft: #ecfdf5;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 11pt; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc {
+  max-width: 100%;
+}
+
+.cover {
+  margin-bottom: 28px;
+  padding: 22px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%);
+  page-break-after: always;
+}
+
+.cover-kicker {
+  margin: 0 0 8px;
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cover h1 {
+  margin: 0 0 12px;
+  font-size: 26pt;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.cover-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 10pt;
+}
+
+.cover-meta li {
+  padding: 8px 10px;
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.cover-meta strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 8.5pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cover-meta span {
+  display: block;
+  color: var(--ink);
+}
+
+.cover-lede {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 10.5pt;
+}
+
+.content h2 {
+  margin: 28px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 16pt;
+  line-height: 1.25;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.content h2.step-heading {
+  margin-top: 34px;
+  page-break-before: always;
+  break-before: page;
+}
+
+.content h2.step-heading:first-of-type {
+  page-break-before: auto;
+  break-before: auto;
+}
+
+.content h3 {
+  margin: 18px 0 8px;
+  font-size: 12pt;
+  color: #134e4a;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.content p {
+  margin: 0 0 10px;
+  orphans: 3;
+  widows: 3;
+}
+
+.content ul,
+.content ol {
+  margin: 0 0 12px;
+  padding-left: 1.35rem;
+}
+
+.content li {
+  margin: 0 0 6px;
+}
+
+.content li > ul,
+.content li > ol {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.content hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+
+.content a {
+  color: #0f766e;
+  text-decoration: none;
+}
+
+.content a:hover { text-decoration: underline; }
+
+.content code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: #eef2f7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.content pre {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.content pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 9pt;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.content table {
+  width: 100%;
+  margin: 0 0 16px;
+  border-collapse: collapse;
+  font-size: 10pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.content th,
+.content td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.content th {
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.content tr:nth-child(even) td {
+  background: #fcfdff;
+}
+
+.content figure {
+  margin: 14px 0 18px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.content figure img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.content figcaption {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 9pt;
+  line-height: 1.4;
+}
+
+.content em { font-style: italic; }
+
+.content strong { font-weight: 650; }
+
+.note-box {
+  margin: 12px 0 16px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.footer-block {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9.5pt;
+}
+</style>
+</head>
+<body>
+  <article class="doc">
+    <header class="cover">
+      <p class="cover-kicker">GT Edge AI · Operator Runbook</p>
+      <h1>Google SSO Setup<br/>Control Panel + Tenant App</h1>
+      <ul class="cover-meta">
+        <li><strong>Product</strong><span>GT Edge AI (GT AI OS 3.0)</span></li>
+        <li><strong>Identity provider</strong><span>Google OAuth / OpenID Connect</span></li>
+        <li><strong>Scope</strong><span>Control Panel and tenant workspace login</span></li>
+        <li><strong>MFA policy</strong><span>No GT two-factor after SSO</span></li>
+      </ul>
+      <p class="cover-lede">Step-by-step guide for first-time operators. Replace example hostnames with the URLs shown on your deployment’s <strong>SSO Providers → Auth runtime</strong> tab.</p>
+    </header>
+    <div class="content"><h2>Before you start</h2>
+<h3>What you need</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Super Admin (or write-capable) Control Panel login</td>
+<td>Configure SSO providers</td>
+</tr>
+<tr>
+<td>Google Cloud project with billing enabled (or Workspace admin access)</td>
+<td>Create OAuth client</td>
+</tr>
+<tr>
+<td>Your Control Panel public URL</td>
+<td>Example: <code>https://ctp.example.com</code></td>
+</tr>
+<tr>
+<td>Your tenant app public URL</td>
+<td>Example: <code>https://gt.example.com</code></td>
+</tr>
+<tr>
+<td>Test Google accounts whose <strong>email matches</strong> GT user records</td>
+<td>SSO links by verified email</td>
+</tr>
+</tbody></table>
+<h3>Important GT Edge AI rules</h3>
+<ol>
+<li><strong>Two redirect URIs in Google.</strong> Control Panel and tenant app use <strong>different</strong> callback URLs. Register <strong>both</strong> in Google Cloud Console.</li>
+<li><strong>Accounts must exist first</strong> (recommended mode: <strong>Existing account by email</strong>). Create Control Panel operator accounts and tenant accounts in <strong>Users</strong> before testing SSO.</li>
+<li><strong>No MFA after SSO</strong> for this runbook: leave <strong>Require GT two-factor after SSO</strong> unchecked. Password login still honors each user’s local MFA setting; SSO does not add a GT MFA prompt unless you turn that checkbox on.</li>
+<li><strong>Protect real client secrets.</strong> Google shows the OAuth client secret only once; copy it immediately into GT. Use fake values in training screenshots; redact real secrets before sharing docs externally.</li>
+</ol>
+<h3>Copy these URLs from GT (do not guess)</h3>
+<ol>
+<li>Sign in to the Control Panel.</li>
+<li>Open <strong>SSO Providers</strong> (<code>/dashboard/sso</code>).</li>
+<li>Select the <strong>Auth runtime</strong> tab.</li>
+<li>Copy and save:<ul>
+<li><strong>Control Panel upstream OIDC callback</strong></li>
+<li><strong>Tenant upstream OIDC callback</strong></li>
+<li><strong>Control Panel public URL</strong></li>
+<li><strong>Tenant app public URL</strong></li>
+</ul>
+</li>
+</ol>
+<p>Example shape (your hostnames will differ):</p>
+<pre><code>Control Panel callback:  https://ctp.example.com/api/control-panel/oidc/upstream/callback
+Tenant callback:         https://gt.example.com/api/tenant/auth/broker/upstream/callback
+</code></pre>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-auth-runtime-tab.png" alt="Auth runtime tab showing Control Panel and tenant upstream OIDC callback URLs" /><figcaption>Auth runtime tab showing Control Panel and tenant upstream OIDC callback URLs</figcaption></figure>
+<hr>
+<h2>Step 1 — Create matching GT user accounts</h2>
+<p>SSO in this runbook uses <strong>Existing account by email</strong>: Google must return a <strong>verified</strong> email that already exists in GT.</p>
+<h3>1A. Control Panel operator test account</h3>
+<ol>
+<li>Open <strong>Users</strong> in the Control Panel.</li>
+<li>Select <strong>Control Panel accounts</strong>.</li>
+<li>Click <strong>Add User</strong>.</li>
+<li>Enter the Google email you will test with (for example <code>admin@yourcompany.com</code>).</li>
+<li>Assign a role (for example <strong>Super Admin</strong> or <strong>Environment Admin</strong>).</li>
+<li>Set status to <strong>Active</strong> and save.</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-users-cp-account.png" alt="Control Panel Users page with a test operator account whose email matches Google" /><figcaption>Control Panel Users page with a test operator account whose email matches Google</figcaption></figure>
+<h3>1B. Tenant workspace test account</h3>
+<ol>
+<li>Still on <strong>Users</strong>, select <strong>Tenant accounts</strong>.</li>
+<li>Click <strong>Add User</strong>.</li>
+<li>Enter the Google email for tenant testing (can be the same or a different mailbox).</li>
+<li>Assign a tenant role (for example <strong>Tenant User</strong>).</li>
+<li>Save.</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-users-tenant-account.png" alt="Control Panel Users page with a tenant account whose email matches Google" /><figcaption>Control Panel Users page with a tenant account whose email matches Google</figcaption></figure>
+<hr>
+<h2>Step 2 — Confirm Google Auth Platform audience (one-time)</h2>
+<p>Google now manages OAuth under <strong>Google Auth Platform</strong> in Cloud Console. Before creating a client, confirm your project’s audience policy fits your deployment.</p>
+<ol>
+<li>Open <a href="https://console.cloud.google.com/">Google Cloud Console</a> and select your project (for example <strong>GT AI OS Development</strong>).</li>
+<li>In the left menu under <strong>Google Auth Platform</strong>, open <strong>Audience</strong> (and <strong>Branding</strong> if you need app name/support email changes).</li>
+<li>Choose the access model that matches your rollout:<ul>
+<li><strong>Internal</strong> — only users in your Google Workspace organization (simplest for company-only access).</li>
+<li><strong>External</strong> — any Google account; add <strong>Test users</strong> until the app is published for production.</li>
+</ul>
+</li>
+<li>Ensure standard OIDC scopes are allowed: <code>openid</code>, <code>email</code>, <code>profile</code>.</li>
+</ol>
+<p>If your project already shows <em>“OAuth access is restricted to the users within your organization”</em> when you create a client, the audience is already Internal — you can skip straight to Step 3.</p>
+<hr>
+<h2>Step 3 — Create the Google OAuth client</h2>
+<ol>
+<li>Open <strong><a href="https://console.cloud.google.com/auth/clients">Google Auth Platform → Clients</a></strong> in your project.</li>
+<li>Click <strong>+ Create client</strong>.</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-gcp-credentials-page.png" alt="Clients page — click Create client" /><figcaption>Clients page — click Create client</figcaption></figure>
+<ol start="3">
+<li>On <strong>Create OAuth client ID</strong>, set <strong>Application type</strong> to <strong>Web application</strong>.</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-gcp-create-oauth-client-type.png" alt="Application type dropdown — select Web application" /><figcaption>Application type dropdown — select Web application</figcaption></figure>
+<ol start="4">
+<li>Enter a <strong>Name</strong> you will recognize later (for example <code>GT Edge AI SSO</code> or your deployment hostname). This name is for console identification only; end users do not see it.</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-gcp-create-oauth-web-app.png" alt="Web application selected with client name filled in" /><figcaption>Web application selected with client name filled in</figcaption></figure>
+<ol start="5">
+<li><p>Under <strong>Authorized redirect URIs</strong>, click <strong>+ Add URI</strong> twice and paste <strong>both</strong> URLs from GT <strong>Auth runtime</strong> (Step “Before you start”):</p>
+<ul>
+<li>Control Panel upstream OIDC callback</li>
+<li>Tenant upstream OIDC callback</li>
+</ul>
+<p>The screenshot below uses <code>example-url.com</code> as a placeholder. <strong>Replace both URIs with your real Control Panel and tenant hostnames</strong> from GT — character-for-character, no typos.</p>
+</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-gcp-oauth-redirect-uris.png" alt="Authorized redirect URIs — replace example-url.com with your real GT callback URLs" /><figcaption>Authorized redirect URIs — replace example-url.com with your real GT callback URLs</figcaption></figure>
+<ol start="6">
+<li><strong>Authorized JavaScript origins</strong> are optional for this GT broker flow; redirect URIs are the critical field.</li>
+<li>Click <strong>Create</strong>.</li>
+<li>In the <strong>OAuth client created</strong> dialog, copy <strong>Client ID</strong> and <strong>Client secret</strong> immediately. Google shows the secret <strong>only once</strong>. Paste them into the GT <strong>Add SSO provider</strong> form in Step 4.</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-gcp-oauth-client-created.png" alt="OAuth client created — copy Client ID and Client secret before clicking OK" /><figcaption>OAuth client created — copy Client ID and Client secret before clicking OK</figcaption></figure>
+<h3>Optional: restrict to one Google Workspace domain</h3>
+<p>If all users are on one Workspace domain (for example <code>yourcompany.com</code>), you can enforce that later in GT using <strong>Google hosted domain (<code>hd</code>)</strong> on the SSO provider form. You do not need a separate Google client for that.</p>
+<hr>
+<h2>Step 4 — Add the Google provider in GT Edge AI</h2>
+<ol>
+<li>Control Panel → <strong>SSO Providers</strong>.</li>
+<li>Under <strong>Preset starters</strong>, click <strong>Google OIDC</strong> (or <strong>Load preset</strong> on the Google card).</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-providers-presets.png" alt="SSO Providers page showing preset starters including Google OIDC" /><figcaption>SSO Providers page showing preset starters including Google OIDC</figcaption></figure>
+<ol start="3">
+<li>The editor opens with a <strong>Setup runbook</strong> banner. Confirm the <strong>Copy from GT into Google</strong> section lists your callback URLs (same values as Step 3).</li>
+<li>Paste from Google into GT:<ul>
+<li><strong>Client ID</strong> → <strong>Client ID</strong></li>
+<li><strong>Client secret</strong> → <strong>Client secret</strong></li>
+</ul>
+</li>
+<li>Confirm preset defaults (normally correct for Google):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Display name</td>
+<td><code>Google</code></td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>OIDC</td>
+</tr>
+<tr>
+<td>Issuer</td>
+<td><code>https://accounts.google.com</code></td>
+</tr>
+<tr>
+<td>Discovery URL</td>
+<td><code>https://accounts.google.com/.well-known/openid-configuration</code></td>
+</tr>
+<tr>
+<td>Scopes</td>
+<td><code>openid profile email</code></td>
+</tr>
+<tr>
+<td>Account linking</td>
+<td>Verified email</td>
+</tr>
+<tr>
+<td>Browser sign-in mode</td>
+<td>Existing account by email</td>
+</tr>
+<tr>
+<td>Required claim key</td>
+<td><code>email_verified</code></td>
+</tr>
+<tr>
+<td>Required claim value</td>
+<td><code>true</code></td>
+</tr>
+</tbody></table>
+<ol start="6">
+<li><strong>Login surfaces</strong> — check <strong>both</strong>:<ul>
+<li>☑ <strong>Show on Control Panel login</strong></li>
+<li>☑ <strong>Show on tenant login</strong></li>
+</ul>
+</li>
+<li><strong>MFA</strong> — leave <strong>unchecked</strong>:<ul>
+<li>☐ <strong>Require GT two-factor after SSO</strong></li>
+</ul>
+</li>
+<li><strong>Enabled</strong> — check ☑ <strong>Enabled</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-google-provider-form.png" alt="Google SSO provider form — both login surfaces checked, Require GT two-factor after SSO unchecked" /><figcaption>Google SSO provider form — both login surfaces checked, Require GT two-factor after SSO unchecked</figcaption></figure>
+<h3>Optional domain lockdown</h3>
+<ul>
+<li><strong>Google hosted domain (<code>hd</code>)</strong>: enter your Workspace domain (for example <code>yourcompany.com</code>) to hint Google’s account picker.</li>
+<li><strong>Allowed email domains</strong>: comma-separated list of domains GT will accept (for example <code>yourcompany.com</code>).</li>
+</ul>
+<hr>
+<h2>Step 5 — Validate the provider</h2>
+<ol>
+<li>On <strong>SSO Providers → Providers</strong>, find your <strong>Google</strong> row.</li>
+<li>Click <strong>Validate</strong>.</li>
+<li>Confirm <strong>Last validation result</strong> shows <strong>OK</strong> (discovery/JWKS checks pass).</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-validate-success.png" alt="Validate action and successful Last validation result" /><figcaption>Validate action and successful Last validation result</figcaption></figure>
+<p>If validation fails, re-check Client ID/secret, discovery URL, and network egress from the cluster to <code>accounts.google.com</code>.</p>
+<hr>
+<h2>Step 6 — Test Control Panel SSO</h2>
+<ol>
+<li>Open a private/incognito browser window.</li>
+<li>Go to your Control Panel login URL (for example <code>https://ctp.example.com/login</code>).</li>
+<li>Click the <strong>Google</strong> sign-in card.</li>
+<li>Choose the Google account whose email matches the <strong>Control Panel accounts</strong> user from Step 1A.</li>
+<li>After consent, you should land in the Control Panel dashboard <strong>without</strong> a GT <code>/login/2fa</code> prompt.</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-cp-login-google-card.png" alt="Control Panel login page with Google SSO card visible" /><figcaption>Control Panel login page with Google SSO card visible</figcaption></figure>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-cp-dashboard-success.png" alt="Control Panel dashboard after successful Google SSO" /><figcaption>Control Panel dashboard after successful Google SSO</figcaption></figure>
+<hr>
+<h2>Step 7 — Test tenant app SSO</h2>
+<ol>
+<li>Open a new private/incognito window.</li>
+<li>Go to your tenant app login URL (for example <code>https://gt.example.com/login</code>).</li>
+<li>Click the <strong>Google</strong> sign-in card.</li>
+<li>Sign in with the Google account that matches the <strong>Tenant accounts</strong> user from Step 1B.</li>
+<li>You should reach tenant workspace content (for example <strong>Agents</strong>) <strong>without</strong> a GT MFA step.</li>
+</ol>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-tenant-login-google-card.png" alt="Tenant login page with Google SSO card visible" /><figcaption>Tenant login page with Google SSO card visible</figcaption></figure>
+<figure><img src="file:///Users/hackweasel/Documents/gt-ai-os/wiki/gen3-admin/images/cp-sso-tenant-agents-success.png" alt="Tenant Agents page after successful Google SSO" /><figcaption>Tenant Agents page after successful Google SSO</figcaption></figure>
+<hr>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>redirect_uri_mismatch</code> from Google</td>
+<td>Callback URL typo or missing URI in Google client</td>
+<td>Paste exact URLs from <strong>Auth runtime</strong>; no trailing slash differences</td>
+</tr>
+<tr>
+<td>Google login works but GT rejects user</td>
+<td>Email not in GT or not verified</td>
+<td>Create user with same email; confirm <code>email_verified=true</code> claim</td>
+</tr>
+<tr>
+<td>Google button missing on login</td>
+<td>Provider disabled or surface hidden</td>
+<td>Enable provider; check <strong>Show on Control Panel login</strong> / <strong>Show on tenant login</strong></td>
+</tr>
+<tr>
+<td>GT MFA prompt after SSO</td>
+<td><strong>Require GT two-factor after SSO</strong> enabled</td>
+<td>Edit provider; uncheck that box</td>
+</tr>
+<tr>
+<td><code>Access blocked: app not verified</code> (External consent)</td>
+<td>Test user not listed</td>
+<td>Add account under OAuth consent <strong>Test users</strong></td>
+</tr>
+<tr>
+<td>Tenant SSO fails, CP works</td>
+<td>Only one redirect URI in Google</td>
+<td>Add tenant upstream callback URI</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Quick reference — values to register in Google</h2>
+<table>
+<thead>
+<tr>
+<th>Google field</th>
+<th>GT source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Authorized redirect URI #1</td>
+<td><strong>Control Panel upstream OIDC callback</strong> (Auth runtime)</td>
+</tr>
+<tr>
+<td>Authorized redirect URI #2</td>
+<td><strong>Tenant upstream OIDC callback</strong> (Auth runtime)</td>
+</tr>
+<tr>
+<td>OAuth scopes</td>
+<td><code>openid</code>, <code>email</code>, <code>profile</code> (via consent screen)</td>
+</tr>
+</tbody></table>
+<h2>Quick reference — values to paste into GT</h2>
+<table>
+<thead>
+<tr>
+<th>GT field</th>
+<th>Google source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Client ID</td>
+<td>OAuth client <strong>Client ID</strong></td>
+</tr>
+<tr>
+<td>Client secret</td>
+<td>OAuth client <strong>Client secret</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Related pages</h2>
+<ul>
+<li><a href="gen3-admin/sso">SSO Providers</a></li>
+<li><a href="gen3-admin/users">Users</a></li>
+<li><a href="gen3-admin/access-logs">Access Logs</a></li>
+</ul>
+</div>
+  </article>
+</body>
+</html>
