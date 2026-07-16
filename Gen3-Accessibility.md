@@ -101,17 +101,11 @@ Dataset audio ingestion and vision flows have separate platform gates—speech t
 
 Tenant app surfaces use labeled controls, dialog roles where appropriate, and `aria-live` regions on chat transcripts during streaming. Prefer visible focus rings and browser defaults when navigating by keyboard. Report focus traps or unreachable controls through [Getting Support](gen3/getting-support) with the route and browser version.
 
-### Expressive TTS (Orpheus vocal directions)
-
-When your deployment uses Groq **Orpheus v1 English** for TTS, bracketed directions such as `[cheerful]` or `[whisper]` in the **assistant message text** control how **Read aloud** sounds. The chat model does not add those brackets automatically—ask the agent to include them in the visible reply (or set expectations in the agent system prompt) before using **Read aloud**. See [Orpheus v1 English — Vocal Directions](gen3/model-guides/orpheus-v1-english).
-
 ### Related pages
 
 - [Chat Window Preferences](gen3/chat/preferences)
 - [GT Chat](gen3/chat)
 - [Building Agents](gen3/agents/building) — agent Speech Settings
 - [Model Catalog](gen3/model-catalog) — STT/TTS capability visibility
-- [Model Guides](gen3/model-guides) — provider-specific TTS usage (Orpheus vocal directions)
-- [Model Cards](gen3/model-cards) — official Groq and Gemini vendor documentation
 - [Settings](gen3-admin/settings) — tenant appearance defaults
 - [Models](gen3-admin/models) — platform multimodal gates and default speech models

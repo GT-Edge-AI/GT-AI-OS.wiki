@@ -17,7 +17,7 @@ Published endpoints are the **public discovery surface** for GT API. Callers nev
 
 **In-app workspace:** [GT API](/gt-api) → **Published Endpoints**.
 
-**Full documentation** (client runbooks, compatibility matrix, upload/file routes) is in Instructions under **GT API**—see [Client Runbooks](gen3/gt-api/client-runbooks) and [Example API cURL Commands](gen3/gt-api/example-curl-commands).
+**Full documentation** (client runbooks, compatibility matrix, upload/file routes) is in Instructions under **GT API**—see [Client Runbooks](gen3/gt-api/client-runbooks) and [API Reference](gen3/gt-api/api-reference).
 
 ## Details
 

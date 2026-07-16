@@ -17,7 +17,7 @@ API keys are the credential boundary for every external caller. Scoped keys keep
 
 **In-app workspace:** [GT API](/gt-api) → **API Keys**.
 
-**Full documentation** (compatibility matrix, per-client runbooks, example curl commands) is in Instructions under **GT API**—see [Overview](gen3/gt-api/overview), [Compatibility Matrix](gen3/gt-api/compatibility-matrix), and [Example API cURL Commands](gen3/gt-api/example-curl-commands).
+**Full documentation** (compatibility matrix, per-client runbooks, API reference) is in Instructions under **GT API**—see [Overview](gen3/gt-api/overview), [Compatibility Matrix](gen3/gt-api/compatibility-matrix), and [API Reference](gen3/gt-api/api-reference).
 
 ## Details
 

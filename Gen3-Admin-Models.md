@@ -2,8 +2,10 @@
 
 ## Start Here
 
+**Local Ollama host (install scripts):** [Ollama Host Setup](gen3-admin/ollama-host-setup) — platform presets, copy-paste install scripts, `embeddinggemma` pull, and LAN URL for discovery.
+
 1. Open **Models** (canonical provider and registry workspace).
-2. On **Inference Providers**, create or verify provider connectivity (use LAN-reachable endpoints for local hosts—not in-cluster bridge DNS names).
+2. On **Inference Providers**, create or verify provider connectivity (use LAN-reachable endpoints for local hosts—not in-cluster bridge DNS names). For Ollama, follow [Ollama Host Setup](gen3-admin/ollama-host-setup) before discovery.
 3. On **Configured Models**, import or enable models tenants may use.
 4. On **Default Models**, set deployment-wide chat, embedding, vision, and GT Helper defaults.
 5. On **Platform Multimodal Settings**, confirm vision, STT, TTS, and image-generation gates match what tenants should see in chat and agent builders.

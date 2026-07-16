@@ -8,7 +8,7 @@ External tools only see published inference and upload aliases. GT API keeps int
 
 ## Details
 
-Open the **GT API** workspace (`/gt-api`) for **API Keys** and **Published Endpoints**. Full compatibility matrix, per-client runbooks, and example curl commands live in this Instructions section.
+Open the **GT API** workspace (`/gt-api`) for **API Keys** and **Published Endpoints**. Full compatibility matrix, per-client runbooks, and API reference live in this Instructions section.
 
 ### Quickstart bundle
 
