@@ -22,13 +22,16 @@ Complete this section on any machine with a browser (or on the install host) bef
 ### 1.1 Create the API token
 
 1. Log in to the [Cloudflare dashboard](https://dash.cloudflare.com/).
-2. Open **My Profile** → **API Tokens**.
+2. Open **My Profile** (in the top right) → **API Tokens**.
+<img width="174" height="131" alt="image" src="https://github.com/user-attachments/assets/d6660a5a-1286-40fb-9e85-f86f2929b5ac" />
+<img width="250" height="225" alt="image" src="https://github.com/user-attachments/assets/4b3f3a07-99a1-44f3-a85a-66a3dcd9a5d5" />
 3. Click **Create Token** → **Create Custom Token**.
 4. Name the token (for example `gt-ai-os-commercial`).
 5. Add permissions:
    - **Account** → **Cloudflare Tunnel** → **Edit**
    - **Zone** → **Zone** → **Read**
    - **Zone** → **DNS** → **Edit**
+<img width="816" height="299" alt="image" src="https://github.com/user-attachments/assets/2e9fe4e9-e4cb-4134-8e52-2a15be3d8f94" />
 6. Under **Account Resources**, include the account that will own the tunnel.
 7. Under **Zone Resources**, include the zones for your Control Panel and tenant hostnames.
 8. Create the token and copy it once (Cloudflare will not show it again).
@@ -37,9 +40,13 @@ For **government** Cloudflare, use your government account and zones only. Do no
 
 ### 1.2 Find the account ID
 
+The easiest way to do this is using Cloudflare Search as shown:
+<img width="806" height="244" alt="image" src="https://github.com/user-attachments/assets/ba5f66a5-1734-46de-8570-7c1ac1511e57" />
+
 1. In the same Cloudflare account, open **any** DNS zone you will use.
 2. On the zone **Overview** page, find **Account ID** in the API box (right side).
 3. Copy that value. It is the **account** ID, not a zone ID.
+
 
 ### 1.3 Test token and account ID
 
