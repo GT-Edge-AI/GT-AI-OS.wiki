@@ -33,6 +33,7 @@ Complete this section on any machine with a browser (or on the install host) bef
    - **Zone** → **Zone** → **Read**
    - **Zone** → **DNS** → **Edit**
 <img width="816" height="299" alt="image" src="https://github.com/user-attachments/assets/2e9fe4e9-e4cb-4134-8e52-2a15be3d8f94" />
+
 6. Under **Account Resources**, include the account that will own the tunnel.
 7. Under **Zone Resources**, include the zones for your Control Panel and tenant hostnames.
 8. Create the token and copy it once (Cloudflare will not show it again).
