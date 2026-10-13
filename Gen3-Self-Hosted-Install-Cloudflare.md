@@ -32,7 +32,7 @@ Complete this section on any machine with a browser (or on the install host) bef
    - **Account** → **Cloudflare Tunnel** → **Edit**
    - **Zone** → **Zone** → **Read**
    - **Zone** → **DNS** → **Edit**
-<img width="600" height="220" alt="image" src="https://github.com/user-attachments/assets/2e9fe4e9-e4cb-4134-8e52-2a15be3d8f94" />
+<img width="500" height="183" alt="image" src="https://github.com/user-attachments/assets/2e9fe4e9-e4cb-4134-8e52-2a15be3d8f94" />
 
 6. Under **Account Resources**, include the account that will own the tunnel.
 7. Under **Zone Resources**, include the zones for your Control Panel and tenant hostnames.
@@ -43,7 +43,7 @@ For **government** Cloudflare, use your government account and zones only. Do no
 ### 1.2 Find the account ID
 
 The easiest way to do this is using Cloudflare Search as shown:
-<img width="806" height="244" alt="image" src="https://github.com/user-attachments/assets/ba5f66a5-1734-46de-8570-7c1ac1511e57" />
+<img width="600" height="182" alt="image" src="https://github.com/user-attachments/assets/ba5f66a5-1734-46de-8570-7c1ac1511e57" />
 
 1. In the same Cloudflare account, open **any** DNS zone you will use.
 2. On the zone **Overview** page, find **Account ID** in the API box (right side).
