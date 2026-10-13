@@ -24,7 +24,7 @@ Complete this section on any machine with a browser (or on the install host) bef
 1. Log in to the [Cloudflare dashboard](https://dash.cloudflare.com/).
 2. Open **My Profile** (in the top right) → **API Tokens**.
 <img width="174" height="131" alt="image" src="https://github.com/user-attachments/assets/d6660a5a-1286-40fb-9e85-f86f2929b5ac" />
-<img width="200" height="180" alt="image" src="https://github.com/user-attachments/assets/4b3f3a07-99a1-44f3-a85a-66a3dcd9a5d5" />
+<img width="150" height="135" alt="image" src="https://github.com/user-attachments/assets/4b3f3a07-99a1-44f3-a85a-66a3dcd9a5d5" />
 
 3. Click **Create Token** → **Create Custom Token**.
 4. Name the token (for example `gt-ai-os-commercial`).
@@ -32,7 +32,7 @@ Complete this section on any machine with a browser (or on the install host) bef
    - **Account** → **Cloudflare Tunnel** → **Edit**
    - **Zone** → **Zone** → **Read**
    - **Zone** → **DNS** → **Edit**
-<img width="816" height="299" alt="image" src="https://github.com/user-attachments/assets/2e9fe4e9-e4cb-4134-8e52-2a15be3d8f94" />
+<img width="600" height="220" alt="image" src="https://github.com/user-attachments/assets/2e9fe4e9-e4cb-4134-8e52-2a15be3d8f94" />
 
 6. Under **Account Resources**, include the account that will own the tunnel.
 7. Under **Zone Resources**, include the zones for your Control Panel and tenant hostnames.
