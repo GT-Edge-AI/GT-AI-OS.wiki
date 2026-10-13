@@ -25,6 +25,7 @@ Complete this section on any machine with a browser (or on the install host) bef
 2. Open **My Profile** (in the top right) → **API Tokens**.
 <img width="174" height="131" alt="image" src="https://github.com/user-attachments/assets/d6660a5a-1286-40fb-9e85-f86f2929b5ac" />
 <img width="250" height="225" alt="image" src="https://github.com/user-attachments/assets/4b3f3a07-99a1-44f3-a85a-66a3dcd9a5d5" />
+
 3. Click **Create Token** → **Create Custom Token**.
 4. Name the token (for example `gt-ai-os-commercial`).
 5. Add permissions:
