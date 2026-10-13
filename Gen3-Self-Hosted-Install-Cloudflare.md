@@ -157,3 +157,13 @@ Tenant app URL: `https://<tenant-hostname>/login`
 ## Next step
 
 [Self-Hosted Control Panel setup](Gen3-Self-Hosted-Control-Panel)
+
+
+-----
+
+If there are issues along the way, do a full nuke:
+```
+curl -fsSL https://github.com/GT-Edge-AI/GT-AI-OS/releases/latest/download/gt-ai-os-operator.sh -o /tmp/gt-ai-os-operator.sh
+chmod +x /tmp/gt-ai-os-operator.sh
+sudo -E bash /tmp/gt-ai-os-operator.sh --nuke --yes
+```
