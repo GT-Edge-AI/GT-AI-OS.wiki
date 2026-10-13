@@ -75,6 +75,14 @@ curl -fsSL \
 
 Use the `id` from the correct account in the install wizard.
 
+You can also use this command to fix the token if it has been inputted incorrectly into AI OS. (replace the values with your own)
+```
+sudo gt-ai-os-admin auth cloudflare \
+  --profile commercial \
+  --api-token 'PASTE_TOKEN_HERE' \
+  --account-id 'ACCOUNT_ID_HERE'
+```
+
 ---
 
 ## 2. Install the Quick Installer
